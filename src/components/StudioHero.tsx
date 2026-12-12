@@ -1,6 +1,7 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { ArrowDownRight, ArrowUpRight, Sparkle } from '@phosphor-icons/react';
 import { studioProfile } from '../data/studioData';
+import { HeroAvatar3D } from './HeroAvatar3D';
 
 const MARQUEE_ITEMS = [
   'YOLOV9 EDGE VISION',
@@ -14,21 +15,6 @@ const MARQUEE_ITEMS = [
 ];
 
 export const StudioHero: React.FC = () => {
-  const portraitRef = useRef<HTMLDivElement | null>(null);
-
-  const handlePortraitTilt = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !portraitRef.current) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const rx = ((e.clientY - r.top) / r.height - 0.5) * -12;
-    const ry = ((e.clientX - r.left) / r.width - 0.5) * 14;
-    portraitRef.current.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(8px)`;
-  };
-
-  const resetPortraitTilt = () => {
-    if (!portraitRef.current) return;
-    portraitRef.current.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
-  };
-
   return (
     <section
       aria-label="Spatial Hero"
@@ -121,35 +107,13 @@ export const StudioHero: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Floating 3D Perspective Portrait Cutout */}
+        {/* Right Interactive 3D Sculpted Avatar Element */}
         <div
-          className="lg:col-span-3 flex lg:justify-end"
+          className="lg:col-span-3 flex justify-center lg:justify-end items-center"
           data-hero-item
           data-hero-parallax
-          onMouseMove={handlePortraitTilt}
-          onMouseLeave={resetPortraitTilt}
         >
-          <div
-            ref={portraitRef}
-            className="w-44 sm:w-52 transition-transform duration-200 ease-out will-change-transform"
-          >
-            <div className="aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden border border-rule-strong/60 bg-stone/30 backdrop-blur-sm">
-              <picture>
-                <source srcSet="/Samadhan_Prof.webp" type="image/webp" />
-                <img
-                  src="/Samadhan_Prof.jpg"
-                  alt="Samadhan Mane"
-                  width={480}
-                  height={586}
-                  className="w-full h-full object-cover"
-                />
-              </picture>
-            </div>
-            <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-ink-muted tabular-nums">
-              <span>YOLOv9 · RAG · ONNX</span>
-              <span className="text-klein">1ST NEOBIM ’26</span>
-            </div>
-          </div>
+          <HeroAvatar3D />
         </div>
       </div>
 

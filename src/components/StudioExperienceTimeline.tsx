@@ -9,8 +9,9 @@ export const StudioExperienceTimeline: React.FC = () => {
     <section
       id="experience"
       tabIndex={-1}
-      className="relative z-10 py-20 sm:py-28 border-b border-rule max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-10"
+      className="relative z-10 py-14 sm:py-20 border-b border-rule max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-10"
     >
+      <div className="bg-plaster/95 backdrop-blur-md border border-rule-strong/40 rounded-[24px] p-6 sm:p-10">
       {/* Top Unboxed Editorial Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end pb-14 border-b border-rule">
         <div className="lg:col-span-7 space-y-4">
@@ -84,6 +85,7 @@ export const StudioExperienceTimeline: React.FC = () => {
             {idx < studioExperience.stack.length - 1 ? ' ·' : ''}
           </span>
         ))}
+      </div>
       </div>
     </section>
   );

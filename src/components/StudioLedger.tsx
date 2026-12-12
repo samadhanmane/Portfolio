@@ -10,8 +10,9 @@ export const StudioLedger: React.FC = () => {
     <section
       id="ledger"
       tabIndex={-1}
-      className="relative z-10 py-20 sm:py-28 border-b border-rule max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-10"
+      className="relative z-10 py-16 sm:py-24 border-b border-rule max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-10"
     >
+      <div className="bg-plaster/95 backdrop-blur-md border border-rule-strong/40 rounded-[24px] p-6 sm:p-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-rule">
         <div className="space-y-3 max-w-2xl">
           <div className="font-mono text-xs text-klein">03 / Open Source &amp; Recognition</div>
@@ -102,6 +103,7 @@ export const StudioLedger: React.FC = () => {
             </div>
           );
         })}
+      </div>
       </div>
     </section>
   );

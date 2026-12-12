@@ -7,7 +7,7 @@ interface SpatialCanvasProps {
   scrollVelocityRef: React.MutableRefObject<number>;
 }
 
-const POINT_COUNT = 3000;
+const POINT_COUNT = 3200;
 
 const VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
@@ -33,22 +33,21 @@ const VERTEX_SHADER = /* glsl */ `
     vec3 pos = mix(aPosLattice, aPosTorus, morphAB);
     pos = mix(pos, aPosWave, morphBC);
 
-    // Offset sculptural center gently right on desktop so left Hero type reads cleanly
-    pos.x += (1.0 - morphAB) * 0.75;
+    // Shift neural concentration subtly upper-right on hero so display typography stays unobstructed
+    pos.x += (1.0 - morphAB) * 0.85;
 
-    // Subtle organic wave motion driven by time + scroll velocity
-    float waveAmt = 0.07 + min(abs(uVelocity) * 0.0018, 0.11);
-    pos.x += sin(uTime * 0.55 + pos.y * 1.1 + aSeed * 6.28) * waveAmt;
-    pos.y += cos(uTime * 0.48 + pos.z * 0.9 + aSeed * 4.12) * waveAmt;
-    pos.z += sin(uTime * 0.62 + pos.x * 0.8 + aSeed * 3.14) * waveAmt;
+    float waveAmt = 0.07 + min(abs(uVelocity) * 0.0018, 0.1);
+    pos.x += sin(uTime * 0.52 + pos.y * 1.05 + aSeed * 6.28) * waveAmt;
+    pos.y += cos(uTime * 0.46 + pos.z * 0.9 + aSeed * 4.12) * waveAmt;
+    pos.z += sin(uTime * 0.58 + pos.x * 0.8 + aSeed * 3.14) * waveAmt;
 
     // Interactive cursor magnetic push in 3D space
     vec3 pointer3D = vec3(uMouse.x * 3.6, uMouse.y * 2.2, 0.4);
     float dist = distance(pos.xy, pointer3D.xy);
     float influence = 1.0 - smoothstep(0.0, 2.2, dist);
     vec2 pushDir = normalize(pos.xy - pointer3D.xy + vec2(0.0001));
-    pos.xy += pushDir * influence * 0.36;
-    pos.z += influence * 0.72;
+    pos.xy += pushDir * influence * 0.34;
+    pos.z += influence * 0.7;
 
     vHighlight = clamp(influence + morphBC * 0.2, 0.0, 1.0);
     vPhase = aSeed;
@@ -56,7 +55,7 @@ const VERTEX_SHADER = /* glsl */ `
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
     vDepth = clamp((-mvPosition.z - 2.0) / 10.0, 0.0, 1.0);
     gl_Position = projectionMatrix * mvPosition;
-    gl_PointSize = uPointSize * (1.0 + vHighlight * 0.9) * (5.2 / max(1.6, -mvPosition.z));
+    gl_PointSize = uPointSize * (1.0 + vHighlight * 0.9) * (5.0 / max(1.6, -mvPosition.z));
   }
 `;
 
@@ -73,8 +72,8 @@ const FRAGMENT_SHADER = /* glsl */ `
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
 
-    float core = smoothstep(0.48, 0.22, d);
-    vec3 col = mix(uPrimaryColor, uAccentColor, smoothstep(0.25, 0.95, vHighlight + vPhase * 0.2));
+    float core = smoothstep(0.48, 0.2, d);
+    vec3 col = mix(uPrimaryColor, uAccentColor, smoothstep(0.25, 0.95, vHighlight + vPhase * 0.22));
     float alpha = core * (1.0 - vDepth * 0.65) * uAlphaScale;
     gl_FragColor = vec4(col, alpha);
   }
@@ -112,7 +111,7 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       0.1,
       40
     );
-    camera.position.set(0, 0.15, 6.4);
+    camera.position.set(0, 0.15, 6.5);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -121,7 +120,7 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
     renderer.domElement.style.height = '100%';
     container.appendChild(renderer.domElement);
 
-    // 3 Parametric Spatial Point Distributions (Lattice Frustum -> Vector Knot -> Acoustic Wave)
+    // 3 Parametric Spatial Neural Distributions (Frustum Lattice -> Vector Knot -> Acoustic Wave)
     const latticePositions = new Float32Array(POINT_COUNT * 3);
     const torusPositions = new Float32Array(POINT_COUNT * 3);
     const wavePositions = new Float32Array(POINT_COUNT * 3);
@@ -132,7 +131,7 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       const seed = ((i * 2654435761) % 10000) / 10000;
       seeds[i] = seed;
 
-      // 1. Computer Vision Optical Frustum & Voxel Grid
+      // 1. Computer Vision Optical Lattice Neurons
       const layer = i % 5;
       const gridStep = Math.floor(i / 5);
       const gx = ((gridStep % 26) - 12.5) * 0.34;
@@ -142,7 +141,7 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       latticePositions[i3 + 1] = gy * depthScale;
       latticePositions[i3 + 2] = (layer - 2) * 0.72 + Math.sin(gx * 0.9) * 0.2;
 
-      // 2. Latent Space Trefoil / Vector Toroid
+      // 2. Latent Space Vector Knot Neurons
       const t = (i / POINT_COUNT) * Math.PI * 2 * 14.0;
       const u = (i / POINT_COUNT) * Math.PI * 2;
       const ringR = 2.0 + 0.52 * Math.cos(3.0 * u);
@@ -152,10 +151,10 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       torusPositions[i3 + 2] = tubeR * Math.sin(t) + 0.65 * Math.sin(3.0 * u);
 
       // 3. Log-Mel Acoustic Interference Wave Surface
-      const wx = ((i % 60) - 29.5) * 0.145;
-      const wz = (Math.floor(i / 60) - 24.5) * 0.145;
+      const wx = ((i % 64) - 31.5) * 0.14;
+      const wz = (Math.floor(i / 64) - 24.5) * 0.14;
       wavePositions[i3] = wx;
-      wavePositions[i3 + 1] = Math.sin(wx * 1.4) * Math.cos(wz * 1.3) * 0.85;
+      wavePositions[i3 + 1] = Math.sin(wx * 1.4) * Math.cos(wz * 1.3) * 0.82;
       wavePositions[i3 + 2] = wz * 0.72;
     }
 
@@ -171,10 +170,10 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       uScroll: { value: 0 },
       uVelocity: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
-      uPointSize: { value: 7.5 },
+      uPointSize: { value: 7.2 },
       uPrimaryColor: { value: new THREE.Color('#5D87FF') },
       uAccentColor: { value: new THREE.Color('#E8B55D') },
-      uAlphaScale: { value: 0.65 },
+      uAlphaScale: { value: 0.62 },
     };
 
     const pointsMat = new THREE.ShaderMaterial({
@@ -188,17 +187,6 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
 
     const pointsMesh = new THREE.Points(pointsGeo, pointsMat);
     scene.add(pointsMesh);
-
-    // Subtle Architectural Wireframe Icosahedral Tensor Core in Deep Space
-    const icoGeo = new THREE.IcosahedronGeometry(1.75, 1);
-    const wireGeo = new THREE.WireframeGeometry(icoGeo);
-    const wireMat = new THREE.LineBasicMaterial({
-      color: '#5D87FF',
-      transparent: true,
-      opacity: 0.12,
-    });
-    const tensorCore = new THREE.LineSegments(wireGeo, wireMat);
-    scene.add(tensorCore);
 
     const targetMouse = new THREE.Vector2(0, 0);
     const onPointerMove = (e: PointerEvent) => {
@@ -236,34 +224,24 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       if (isDark) {
         uniforms.uPrimaryColor.value.set('#5D87FF');
         uniforms.uAccentColor.value.set('#E8B55D');
-        uniforms.uAlphaScale.value = 0.64;
+        uniforms.uAlphaScale.value = 0.62;
         pointsMat.blending = THREE.AdditiveBlending;
-        wireMat.color.set('#5D87FF');
-        wireMat.opacity = 0.16;
       } else {
         uniforms.uPrimaryColor.value.set('#1E40FF');
         uniforms.uAccentColor.value.set('#111110');
         uniforms.uAlphaScale.value = 0.34;
         pointsMat.blending = THREE.NormalBlending;
-        wireMat.color.set('#1E40FF');
-        wireMat.opacity = 0.14;
       }
 
-      // Smooth 3D Spatial Camera Orbit + Scroll Depth Flight
       const rotSpeed = reducedMotion ? 0 : 1;
-      pointsMesh.rotation.y = elapsed * 0.045 * rotSpeed + uniforms.uScroll.value * 1.4 + uniforms.uMouse.value.x * 0.25;
-      pointsMesh.rotation.x = uniforms.uMouse.value.y * 0.18 + Math.sin(uniforms.uScroll.value * Math.PI) * 0.25;
-
-      tensorCore.position.x = (1 - Math.min(1, uniforms.uScroll.value * 2.5)) * 0.75;
-
-      tensorCore.rotation.y = -elapsed * 0.07 * rotSpeed + uniforms.uScroll.value * 2.1;
-      tensorCore.rotation.x = elapsed * 0.04 * rotSpeed + uniforms.uMouse.value.y * 0.2;
-      const coreScale = 0.92 + Math.sin(uniforms.uScroll.value * Math.PI) * 0.28;
-      tensorCore.scale.setScalar(coreScale);
+      pointsMesh.rotation.y =
+        elapsed * 0.042 * rotSpeed + uniforms.uScroll.value * 1.45 + uniforms.uMouse.value.x * 0.25;
+      pointsMesh.rotation.x =
+        uniforms.uMouse.value.y * 0.18 + Math.sin(uniforms.uScroll.value * Math.PI) * 0.22;
 
       camera.position.x += (uniforms.uMouse.value.x * 0.45 - camera.position.x) * 0.05;
-      camera.position.y += (0.15 + uniforms.uMouse.value.y * 0.35 - camera.position.y) * 0.05;
-      camera.position.z = 6.4 - Math.sin(uniforms.uScroll.value * Math.PI) * 0.8;
+      camera.position.y += (0.15 + uniforms.uMouse.value.y * 0.32 - camera.position.y) * 0.05;
+      camera.position.z = 6.5 - Math.sin(uniforms.uScroll.value * Math.PI) * 0.75;
       camera.lookAt(0, 0, 0);
 
       renderer.render(scene, camera);
@@ -280,9 +258,6 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       window.removeEventListener('resize', onResize);
       pointsGeo.dispose();
       pointsMat.dispose();
-      icoGeo.dispose();
-      wireGeo.dispose();
-      wireMat.dispose();
       renderer?.dispose();
       if (renderer?.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);

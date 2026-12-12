@@ -95,6 +95,10 @@ const StudioHome: React.FC = () => {
             scrub: 0.9,
           },
         });
+
+        document.fonts?.ready?.then(() => {
+          ScrollTrigger.refresh();
+        });
       });
 
       return () => mm.revert();

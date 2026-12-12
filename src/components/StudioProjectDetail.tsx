@@ -65,7 +65,7 @@ export const StudioProjectDetail: React.FC = () => {
       <main
         id="studio-main"
         tabIndex={-1}
-        className="flex-1 outline-none pt-28 sm:pt-32 pb-20 max-w-[82rem] w-full mx-auto px-4 sm:px-6 lg:px-10 space-y-16"
+        className="flex-1 outline-none pt-24 sm:pt-28 pb-16 max-w-[82rem] w-full mx-auto px-4 sm:px-6 lg:px-10 space-y-12"
       >
         <div>
           <Link

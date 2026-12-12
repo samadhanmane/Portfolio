@@ -32,34 +32,36 @@ export const StudioHero: React.FC = () => {
   return (
     <section
       aria-label="Spatial Hero"
-      className="relative z-10 min-h-[96svh] flex flex-col justify-between pt-20 border-b border-rule overflow-x-clip"
+      className="relative z-10 min-h-[100svh] flex flex-col justify-between pt-[64px] border-b border-rule overflow-x-clip"
     >
       {/* Top Coordinates Strip */}
-      <div className="max-w-[84rem] w-full mx-auto px-4 sm:px-6 lg:px-10 pt-6 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-ink-muted">
+      <div className="max-w-[84rem] w-full mx-auto px-4 sm:px-6 lg:px-10 pt-5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-ink-muted">
         <div className="inline-flex items-center gap-2 text-emerald-ok">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-ok" aria-hidden="true" />
           <span>AI4M · AI/ML Engineering Intern</span>
         </div>
         <div className="flex items-center gap-5 tabular-nums">
-          <span>{studioProfile.coords} · {studioProfile.location}</span>
-          <span className="hidden sm:inline text-klein">WebGL Manifold Active</span>
+          <span>
+            {studioProfile.coords} · {studioProfile.location}
+          </span>
+          <span className="hidden sm:inline text-klein">3D Neural Field Active</span>
         </div>
       </div>
 
-      {/* Main Open Spatial Typographic Statement (Zero Cards) */}
-      <div className="relative max-w-[84rem] w-full mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-        {/* Subtle readability scrim behind left editorial prose only */}
+      {/* Main Monumental Typographic Statement (Sized to fit 800px laptop + 900px desktop cleanly) */}
+      <div className="relative max-w-[84rem] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-6 inset-y-4 -z-10 bg-gradient-to-r from-plaster/75 via-plaster/35 to-transparent rounded-3xl"
+          className="pointer-events-none absolute -inset-x-4 inset-y-2 -z-10 bg-gradient-to-r from-plaster/90 via-plaster/50 to-transparent rounded-3xl"
         />
-        <div className="lg:col-span-9 min-w-0 space-y-8">
+
+        <div className="lg:col-span-9 min-w-0 space-y-5 sm:space-y-6">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-ink-muted" data-hero-item>
             <Sparkle size={13} className="text-klein" aria-hidden="true" />
             <span>{studioProfile.fullName} — Computer Engineering ’27</span>
           </div>
 
-          <h1 className="studio-display text-ink-primary">
+          <h1 className="text-[clamp(2.5rem,1.2rem+4.8vw,5.75rem)] leading-[0.95] tracking-[-0.036em] font-semibold text-ink-primary">
             <span className="block overflow-hidden">
               <span data-hero-line className="inline-block">
                 Engineering{' '}
@@ -86,9 +88,9 @@ export const StudioHero: React.FC = () => {
 
           <div
             data-hero-item
-            className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-rule"
+            className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-rule"
           >
-            <p className="text-sm sm:text-base text-ink-primary/85 max-w-lg leading-relaxed pt-4 sm:pt-0">
+            <p className="text-sm sm:text-base text-ink-primary/85 max-w-lg leading-relaxed">
               YOLOv9 detection &amp; ONNX pipelines on NVIDIA Jetson Orin, hybrid retrieval
               agents (<strong className="text-ink-primary font-medium">0.88 MRR, 12 ms</strong>{' '}
               Redis cache), and low-latency FastAPI systems.
@@ -107,7 +109,7 @@ export const StudioHero: React.FC = () => {
                 href={studioProfile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full border border-rule hover:border-klein font-mono text-xs text-ink-primary transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full border border-rule bg-plaster/70 hover:border-klein font-mono text-xs text-ink-primary transition-colors"
               >
                 <span>GitHub</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
@@ -116,7 +118,7 @@ export const StudioHero: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Floating 3D Perspective Portrait Cutout (No Heavy Box Shell) */}
+        {/* Right Floating 3D Perspective Portrait Cutout */}
         <div
           className="lg:col-span-3 flex lg:justify-end"
           data-hero-item
@@ -126,7 +128,7 @@ export const StudioHero: React.FC = () => {
         >
           <div
             ref={portraitRef}
-            className="w-48 sm:w-56 transition-transform duration-200 ease-out will-change-transform"
+            className="w-44 sm:w-52 transition-transform duration-200 ease-out will-change-transform"
           >
             <div className="aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden border border-rule-strong/60 bg-stone/30 backdrop-blur-sm">
               <picture>
@@ -140,7 +142,7 @@ export const StudioHero: React.FC = () => {
                 />
               </picture>
             </div>
-            <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] text-ink-muted tabular-nums">
+            <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-ink-muted tabular-nums">
               <span>YOLOv9 · RAG · ONNX</span>
               <span className="text-klein">1ST NEOBIM ’26</span>
             </div>
@@ -149,7 +151,10 @@ export const StudioHero: React.FC = () => {
       </div>
 
       {/* Seamless Marquee Telemetry Ribbon */}
-      <div className="border-t border-rule bg-canvas/60 backdrop-blur-sm py-3 overflow-hidden marquee-wrap" aria-hidden="true">
+      <div
+        className="border-t border-rule bg-canvas/85 backdrop-blur-sm py-2.5 overflow-hidden marquee-wrap"
+        aria-hidden="true"
+      >
         <div className="marquee-track font-mono text-xs text-ink-secondary gap-10">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
             <span key={idx} className="inline-flex items-center gap-10 whitespace-nowrap">

@@ -31,9 +31,9 @@ export const StudioContact: React.FC = () => {
     <section
       id="contact"
       tabIndex={-1}
-      className="relative z-10 py-24 sm:py-32 max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-10"
+      className="relative z-10 py-16 sm:py-24 max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-10"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="bg-plaster/95 backdrop-blur-md border border-rule-strong/40 rounded-[24px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-6 space-y-6">
           <div className="font-mono text-xs text-klein">05 / Connect</div>
           <h2 className="studio-display text-ink-primary leading-none">

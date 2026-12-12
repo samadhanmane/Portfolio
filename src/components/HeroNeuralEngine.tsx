@@ -7,8 +7,7 @@ const LAYER_SIZES = [5, 8, 9, 6, 3] as const;
 const LAYER_X = [-2.15, -1.075, 0.0, 1.075, 2.15] as const;
 
 const EDGE_VERTEX_SHADER = /* glsl */ `
-  uniform float uTime;
-  uniform float uReducedMotion;
+  uniform float uWaveClock;
 
   attribute float aLayerT;
   attribute float aPathPhase;
@@ -18,22 +17,21 @@ const EDGE_VERTEX_SHADER = /* glsl */ `
 
   void main() {
     vLayerT = aLayerT;
-    float t = uReducedMotion > 0.5 ? 0.38 : uTime * 1.18;
 
-    // Two overlapping rapid forward-pass waves propagating left-to-right (Layer 0 -> Layer 4)
-    float w1 = fract(t - aPathPhase * 0.08);
-    float w2 = fract(t + 0.5 - aPathPhase * 0.08);
+    // Two calm, evenly spaced forward-pass waves propagating left-to-right (Layer 0 -> Layer 4)
+    float w1 = fract(uWaveClock - aPathPhase * 0.08);
+    float w2 = fract(uWaveClock + 0.5 - aPathPhase * 0.08);
 
-    // Asymmetric comet tail trailing behind forward wavefront
+    // Smooth asymmetric comet tail trailing behind each advancing wavefront
     float d1 = aLayerT - w1;
     if (d1 > 0.5) d1 -= 1.0;
     if (d1 < -0.5) d1 += 1.0;
-    float tail1 = (d1 < 0.0) ? exp(d1 * 18.0) : exp(-d1 * 48.0);
+    float tail1 = (d1 < 0.0) ? exp(d1 * 12.0) : exp(-d1 * 32.0);
 
     float d2 = aLayerT - w2;
     if (d2 > 0.5) d2 -= 1.0;
     if (d2 < -0.5) d2 += 1.0;
-    float tail2 = (d2 < 0.0) ? exp(d2 * 18.0) : exp(-d2 * 48.0);
+    float tail2 = (d2 < 0.0) ? exp(d2 * 12.0) : exp(-d2 * 32.0);
 
     vIntensity = clamp(max(tail1, tail2 * 0.88), 0.0, 1.0);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
@@ -60,9 +58,8 @@ const EDGE_FRAGMENT_SHADER = /* glsl */ `
 `;
 
 const PHOTON_VERTEX_SHADER = /* glsl */ `
-  uniform float uTime;
+  uniform float uWaveClock;
   uniform float uPointSize;
-  uniform float uReducedMotion;
 
   attribute vec3 aEndPos;
   attribute float aFromT;
@@ -73,8 +70,7 @@ const PHOTON_VERTEX_SHADER = /* glsl */ `
   varying float vProgressT;
 
   void main() {
-    float t = uReducedMotion > 0.5 ? 0.38 : uTime * 1.18;
-    float wave = fract(t + aPhase);
+    float wave = fract(uWaveClock + aPhase);
     float span = max(0.001, aToT - aFromT);
     float localFrac = clamp((wave - aFromT) / span, 0.0, 1.0);
 
@@ -311,8 +307,7 @@ export const HeroNeuralEngine: React.FC = () => {
     edgesGeo.setAttribute('aPathPhase', new THREE.Float32BufferAttribute(edgePathPhase, 1));
 
     const edgeUniforms = {
-      uTime: { value: 0 },
-      uReducedMotion: { value: reducedMotion ? 1 : 0 },
+      uWaveClock: { value: 0.38 },
       uBaseColor: { value: new THREE.Color('#6F5248') },
       uPulseColor: { value: new THREE.Color('#F3CFA8') },
       uOutputColor: { value: new THREE.Color('#68E0B4') },
@@ -339,8 +334,7 @@ export const HeroNeuralEngine: React.FC = () => {
     photonsGeo.setAttribute('aPhase', new THREE.Float32BufferAttribute(photonPhase, 1));
 
     const photonUniforms = {
-      uTime: { value: 0 },
-      uReducedMotion: { value: reducedMotion ? 1 : 0 },
+      uWaveClock: { value: 0.38 },
       uPointSize: { value: 9.0 },
       uPulseColor: { value: new THREE.Color('#FFF2DF') },
       uOutputColor: { value: new THREE.Color('#7BE8C0') },
@@ -433,10 +427,10 @@ export const HeroNeuralEngine: React.FC = () => {
     const renderFrame = () => {
       if (!renderer) return;
       const elapsed = reducedMotion ? 0.32 : clock.getElapsedTime();
-      const waveClock = reducedMotion ? 0.38 : elapsed * 1.18;
+      const waveClock = reducedMotion ? 0.38 : elapsed * 0.34;
 
-      edgeUniforms.uTime.value = elapsed;
-      photonUniforms.uTime.value = elapsed;
+      edgeUniforms.uWaveClock.value = waveClock;
+      photonUniforms.uWaveClock.value = waveClock;
 
       const isDark = themeRef.current === 'dark';
       if (isDark) {
@@ -506,12 +500,12 @@ export const HeroNeuralEngine: React.FC = () => {
         let d1 = ln - w1;
         if (d1 > 0.5) d1 -= 1.0;
         if (d1 < -0.5) d1 += 1.0;
-        const e1 = d1 < 0 ? Math.exp(d1 * 12.0) : Math.exp(-d1 * 34.0);
+        const e1 = d1 < 0 ? Math.exp(d1 * 8.5) : Math.exp(-d1 * 24.0);
 
         let d2 = ln - w2;
         if (d2 > 0.5) d2 -= 1.0;
         if (d2 < -0.5) d2 += 1.0;
-        const e2 = d2 < 0 ? Math.exp(d2 * 12.0) : Math.exp(-d2 * 34.0);
+        const e2 = d2 < 0 ? Math.exp(d2 * 8.5) : Math.exp(-d2 * 24.0);
 
         const energy = Math.min(1.0, Math.max(e1, e2 * 0.9));
         nodeEnergy[i] = energy;
@@ -533,9 +527,9 @@ export const HeroNeuralEngine: React.FC = () => {
       sizeAttr.needsUpdate = true;
       energyAttr.needsUpdate = true;
 
-      smoothPointer.lerp(pointer, 0.06);
-      const swayY = reducedMotion ? 0 : Math.sin(elapsed * 0.45) * 0.08;
-      const swayX = reducedMotion ? 0 : Math.cos(elapsed * 0.38) * 0.035;
+      smoothPointer.lerp(pointer, 0.045);
+      const swayY = reducedMotion ? 0 : Math.sin(elapsed * 0.24) * 0.075;
+      const swayX = reducedMotion ? 0 : Math.cos(elapsed * 0.2) * 0.03;
       networkGroup.rotation.y = -0.28 + smoothPointer.x * 0.24 + swayY;
       networkGroup.rotation.x = 0.12 - smoothPointer.y * 0.14 + swayX;
 

@@ -39,37 +39,55 @@
 @tailwind utilities;
 
 @layer base {
-  /* Default: Nocturne Obsidian & Burnished Rose-Bronze */
+  /* Default: Nocturne Obsidian & Swiss Crimson Red */
   :root,
   .dark,
   html[data-theme='dark'] {
     --studio-bg: #09090B;
+    --studio-bg-rgb: 9 9 11;
     --studio-card: #111013;
+    --studio-card-rgb: 17 16 19;
     --studio-recessed: #19171B;
+    --studio-recessed-rgb: 25 23 27;
     --studio-ink: #F3EFE9;
+    --studio-ink-rgb: 243 239 233;
     --studio-ink-2: #C4BDB5;
+    --studio-ink-2-rgb: 196 189 181;
     --studio-muted: #96908A;
-    --studio-accent: #E0A38D;
-    --studio-accent-ink: #0C0909;
-    --studio-accent-soft: rgba(224, 163, 141, 0.14);
+    --studio-muted-rgb: 150 144 138;
+    --studio-accent: #E54842;
+    --studio-accent-rgb: 229 72 66;
+    --studio-accent-ink: #09090B;
+    --studio-accent-ink-rgb: 9 9 11;
+    --studio-accent-soft: rgba(229, 72, 66, 0.15);
     --studio-ok: #5BC89E;
+    --studio-ok-rgb: 91 200 158;
     --studio-ok-soft: rgba(91, 200, 158, 0.13);
     --studio-border: rgba(243, 239, 233, 0.13);
     --studio-border-strong: rgba(243, 239, 233, 0.42);
   }
 
-  /* Daylight Mode: Warm Sandstone Travertine + Deep Baked Terracotta (Zero pure white) */
+  /* Daylight Mode: Warm Sandstone Travertine + Deep Carmine Crimson */
   html[data-theme='light'] {
     --studio-bg: #DDD5C5;
+    --studio-bg-rgb: 221 213 197;
     --studio-card: #E7E0D2;
+    --studio-card-rgb: 231 224 210;
     --studio-recessed: #CEC4B0;
+    --studio-recessed-rgb: 206 196 176;
     --studio-ink: #161311;
+    --studio-ink-rgb: 22 19 17;
     --studio-ink-2: #38312D;
+    --studio-ink-2-rgb: 56 49 45;
     --studio-muted: #4E4640;
-    --studio-accent: #8F341D;
-    --studio-accent-ink: #F5EFE6;
-    --studio-accent-soft: rgba(143, 52, 29, 0.13);
+    --studio-muted-rgb: 78 70 64;
+    --studio-accent: #9E1919;
+    --studio-accent-rgb: 158 25 25;
+    --studio-accent-ink: #FAF7F2;
+    --studio-accent-ink-rgb: 250 247 242;
+    --studio-accent-soft: rgba(158, 25, 25, 0.12);
     --studio-ok: #0F593E;
+    --studio-ok-rgb: 15 89 62;
     --studio-ok-soft: rgba(15, 89, 62, 0.12);
     --studio-border: rgba(22, 19, 17, 0.17);
     --studio-border-strong: rgba(22, 19, 17, 0.55);

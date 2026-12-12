@@ -434,58 +434,58 @@ export const HeroNeuralEngine: React.FC = () => {
 
       const isDark = themeRef.current === 'dark';
       if (isDark) {
-        frameMat.color.set('#E0A38D');
+        frameMat.color.set('#E54842');
         frameMat.opacity = 0.16;
 
-        edgeUniforms.uBaseColor.value.set('#684C42');
-        edgeUniforms.uPulseColor.value.set('#F7D2AD');
+        edgeUniforms.uBaseColor.value.set('#6E3533');
+        edgeUniforms.uPulseColor.value.set('#FF726B');
         edgeUniforms.uOutputColor.value.set('#6CE3B8');
-        edgeUniforms.uBaseAlpha.value = 0.22;
-        edgeUniforms.uPulseAlpha.value = 0.92;
+        edgeUniforms.uBaseAlpha.value = 0.24;
+        edgeUniforms.uPulseAlpha.value = 0.94;
         edgesMat.blending = THREE.AdditiveBlending;
 
-        photonUniforms.uPulseColor.value.set('#FFF2DF');
+        photonUniforms.uPulseColor.value.set('#FFE6E2');
         photonUniforms.uOutputColor.value.set('#7FF0C8');
         photonUniforms.uMaxAlpha.value = 0.96;
         photonUniforms.uPointSize.value = 10.5;
         photonsMat.blending = THREE.AdditiveBlending;
 
-        haloUniforms.uNodeBaseColor.value.set('#BA826E');
-        haloUniforms.uPulseColor.value.set('#FFF2DF');
+        haloUniforms.uNodeBaseColor.value.set('#B8423D');
+        haloUniforms.uPulseColor.value.set('#FFECE8');
         haloUniforms.uOutputColor.value.set('#6CE3B8');
         haloUniforms.uHaloAlpha.value = 0.9;
         haloUniforms.uPointSize.value = 28.0;
         haloMat.blending = THREE.AdditiveBlending;
 
-        cNodeQuiet.set('#7A5649');
-        cNodeFire.set('#FFF0DB');
+        cNodeQuiet.set('#7D3431');
+        cNodeFire.set('#FFE8E4');
         cNodeOut.set('#6CE3B8');
       } else {
         frameMat.color.set('#5C4E45');
         frameMat.opacity = 0.22;
 
-        edgeUniforms.uBaseColor.value.set('#7A695E');
-        edgeUniforms.uPulseColor.value.set('#B83818');
+        edgeUniforms.uBaseColor.value.set('#7A605C');
+        edgeUniforms.uPulseColor.value.set('#B51D1B');
         edgeUniforms.uOutputColor.value.set('#0E6848');
         edgeUniforms.uBaseAlpha.value = 0.26;
         edgeUniforms.uPulseAlpha.value = 0.96;
         edgesMat.blending = THREE.NormalBlending;
 
-        photonUniforms.uPulseColor.value.set('#D1431B');
+        photonUniforms.uPulseColor.value.set('#D92622');
         photonUniforms.uOutputColor.value.set('#0D6B4A');
         photonUniforms.uMaxAlpha.value = 0.98;
         photonUniforms.uPointSize.value = 10.5;
         photonsMat.blending = THREE.NormalBlending;
 
-        haloUniforms.uNodeBaseColor.value.set('#3E302A');
-        haloUniforms.uPulseColor.value.set('#C43B1A');
+        haloUniforms.uNodeBaseColor.value.set('#3E2C2B');
+        haloUniforms.uPulseColor.value.set('#BD201E');
         haloUniforms.uOutputColor.value.set('#0F6647');
         haloUniforms.uHaloAlpha.value = 0.94;
         haloUniforms.uPointSize.value = 26.0;
         haloMat.blending = THREE.NormalBlending;
 
-        cNodeQuiet.set('#362C27');
-        cNodeFire.set('#C93B18');
+        cNodeQuiet.set('#362827');
+        cNodeFire.set('#C4201E');
         cNodeOut.set('#0E6848');
       }
 

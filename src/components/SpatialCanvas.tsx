@@ -172,8 +172,8 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       uVelocity: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uPointSize: { value: 6.8 },
-      uPrimaryColor: { value: new THREE.Color('#D9947A') },
-      uAccentColor: { value: new THREE.Color('#F0DFC8') },
+      uPrimaryColor: { value: new THREE.Color('#D93832') },
+      uAccentColor: { value: new THREE.Color('#F5ECE6') },
       uAlphaScale: { value: 0.42 },
     };
 
@@ -224,14 +224,14 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       const isDark = themeRef.current === 'dark';
       if (isDark) {
         uniforms.uPointSize.value = 6.8;
-        uniforms.uPrimaryColor.value.set('#D9947A');
-        uniforms.uAccentColor.value.set('#F0DFC8');
+        uniforms.uPrimaryColor.value.set('#D93832');
+        uniforms.uAccentColor.value.set('#F5ECE6');
         uniforms.uAlphaScale.value = 0.42;
         pointsMat.blending = THREE.AdditiveBlending;
       } else {
         uniforms.uPointSize.value = 6.8;
-        uniforms.uPrimaryColor.value.set('#C44222');
-        uniforms.uAccentColor.value.set('#CF7E28');
+        uniforms.uPrimaryColor.value.set('#B51D1B');
+        uniforms.uAccentColor.value.set('#DF463A');
         uniforms.uAlphaScale.value = 0.72;
         pointsMat.blending = THREE.NormalBlending;
       }

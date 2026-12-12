@@ -80,12 +80,12 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project }) => {
       {project.id === 'abyss' && (
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-stretch">
           {project.images?.[0] && (
-            <div className="sm:col-span-5 aspect-[16/9] max-h-24 sm:max-h-none sm:aspect-auto sm:h-full rounded-lg sm:rounded-xl overflow-hidden border border-rule bg-stone">
+            <div className="sm:col-span-5 aspect-[16/9] max-h-24 sm:max-h-none sm:aspect-auto sm:h-full rounded-lg sm:rounded-xl overflow-hidden border border-rule bg-[#000000]">
               <img
                 src={project.images[0]}
-                alt="ABYSS live web portal preview"
+                alt="ABYSS AI Due Diligence branding splash"
                 loading="eager"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
           )}
@@ -187,7 +187,7 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project }) => {
                 />
               </div>
               <div className="flex items-center gap-1.5 font-mono text-[10px]">
-                {['Conflict Analyzer', 'Hero Overview'].map((label, idx) => (
+                {['Hero Overview', 'Conflict Analyzer'].map((label, idx) => (
                   <button
                     key={label}
                     type="button"

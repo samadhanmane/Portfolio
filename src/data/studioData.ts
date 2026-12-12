@@ -1,3 +1,4 @@
+import AbyssMain from '../assets/AbyssMain.webp';
 import AbyssLive from '../assets/AbyssLive.webp';
 import BookMyHall1 from '../assets/BookMyHall1.webp';
 import BookMyHall2 from '../assets/BookMyHall2.webp';
@@ -99,7 +100,7 @@ export const studioProjects: StudioProject[] = [
     stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Pinecone', 'Redis', 'PostgreSQL', 'Gemini 3.5 Flash Lite', 'Docker'],
     github: 'https://github.com/samadhanmane/Abyss-ai',
     live: 'https://abyss-ai-gray.vercel.app/',
-    images: [AbyssLive],
+    images: [AbyssMain, AbyssLive],
     metrics: [
       { label: 'Retrieval MRR', value: '0.88', note: 'Hybrid search + reranking over MiniLM Pinecone vectors' },
       { label: 'Cached Response', value: '12 ms', note: 'Redis cache down from ~3.7 s uncached traversal' },
@@ -202,7 +203,7 @@ export const studioProjects: StudioProject[] = [
     stack: ['Python 3.11', 'FastAPI', 'React 18', 'TypeScript', 'Pinecone Serverless', 'Gemini 3.5 Flash Lite'],
     github: 'https://github.com/samadhanmane/FinExplain',
     live: 'https://finexplain-ai.vercel.app/',
-    images: [FinExplainExamples, FinExplainLive],
+    images: [FinExplainLive, FinExplainExamples],
     metrics: [
       { label: 'Faithfulness', value: '100%', note: '25 benchmark credit-agreement evaluation queries' },
       { label: 'Citation Accuracy', value: '90.7%', note: 'Per-sentence [Document, Page X, Section Y] links' },

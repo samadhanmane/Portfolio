@@ -24,21 +24,21 @@ export default {
         ],
       },
       colors: {
-        plaster: 'var(--studio-bg)',
-        canvas: 'var(--studio-card)',
-        stone: 'var(--studio-recessed)',
+        plaster: 'rgb(var(--studio-bg-rgb) / <alpha-value>)',
+        canvas: 'rgb(var(--studio-card-rgb) / <alpha-value>)',
+        stone: 'rgb(var(--studio-recessed-rgb) / <alpha-value>)',
         ink: {
-          primary: 'var(--studio-ink)',
-          secondary: 'var(--studio-ink-2)',
-          muted: 'var(--studio-muted)',
+          primary: 'rgb(var(--studio-ink-rgb) / <alpha-value>)',
+          secondary: 'rgb(var(--studio-ink-2-rgb) / <alpha-value>)',
+          muted: 'rgb(var(--studio-muted-rgb) / <alpha-value>)',
         },
         klein: {
-          DEFAULT: 'var(--studio-accent)',
-          ink: 'var(--studio-accent-ink)',
+          DEFAULT: 'rgb(var(--studio-accent-rgb) / <alpha-value>)',
+          ink: 'rgb(var(--studio-accent-ink-rgb) / <alpha-value>)',
           soft: 'var(--studio-accent-soft)',
         },
         emerald: {
-          ok: 'var(--studio-ok)',
+          ok: 'rgb(var(--studio-ok-rgb) / <alpha-value>)',
           soft: 'var(--studio-ok-soft)',
         },
         rule: {

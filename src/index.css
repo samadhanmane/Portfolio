@@ -1,0 +1,200 @@
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Primary: Warm Museum Plaster + Electric Cobalt */
+  :root,
+  html[data-theme='light'] {
+    --studio-bg: #EAE6DF;
+    --studio-card: #F7F5F0;
+    --studio-recessed: #DDD7CC;
+    --studio-ink: #111110;
+    --studio-ink-2: #44423D;
+    --studio-muted: #58544C;
+    --studio-accent: #1E40FF;
+    --studio-accent-ink: #FFFFFF;
+    --studio-accent-soft: rgba(30, 64, 255, 0.1);
+    --studio-ok: #0E6B47;
+    --studio-ok-soft: rgba(14, 107, 71, 0.11);
+    --studio-border: rgba(17, 17, 16, 0.14);
+    --studio-border-strong: rgba(17, 17, 16, 0.36);
+  }
+
+  /* Secondary Invert: Dark Charcoal Ink + Luminous Periwinkle */
+  .dark,
+  html[data-theme='dark'] {
+    --studio-bg: #111214;
+    --studio-card: #18191D;
+    --studio-recessed: #22242A;
+    --studio-ink: #F2EFE9;
+    --studio-ink-2: #C0BDB5;
+    --studio-muted: #98958D;
+    --studio-accent: #7896FF;
+    --studio-accent-ink: #0C1022;
+    --studio-accent-soft: rgba(120, 150, 255, 0.14);
+    --studio-ok: #34D399;
+    --studio-ok-soft: rgba(52, 211, 153, 0.12);
+    --studio-border: rgba(242, 239, 233, 0.12);
+    --studio-border-strong: rgba(242, 239, 233, 0.32);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-block-start: 5.5rem;
+    font-family: 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+    font-size: 1rem;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition: none !important;
+  }
+
+  * {
+    border-color: var(--studio-border);
+  }
+
+  ::selection {
+    background-color: var(--studio-accent);
+    color: var(--studio-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--studio-accent);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes marqueeLoop {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@layer utilities {
+  .studio-display {
+    font-size: clamp(2.85rem, 1.4rem + 5.2vw, 6.1rem);
+    line-height: 0.96;
+    letter-spacing: -0.036em;
+    font-weight: 600;
+  }
+
+  .studio-h2 {
+    font-size: clamp(2rem, 1.25rem + 2.6vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dotted-rule {
+    background-image: radial-gradient(circle, var(--studio-border-strong) 0.85px, transparent 0.85px);
+    background-position: bottom;
+    background-size: 9px 2px;
+    background-repeat: repeat-x;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeLoop 34s linear infinite;
+  }
+
+  @media (hover: hover) {
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none !important;
+    }
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -999px;
+    left: 1.25rem;
+    z-index: 120;
+    opacity: 0;
+    pointer-events: none;
+    padding: 0.65rem 1.1rem;
+    background-color: var(--studio-accent);
+    color: var(--studio-accent-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 999px;
+    transition: top 150ms ease-out, opacity 150ms ease-out;
+  }
+
+  .skip-link:focus {
+    top: 1.25rem;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

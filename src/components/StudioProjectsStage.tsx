@@ -7,15 +7,15 @@ import { useNavigate } from 'react-router-dom';
 import { studioProjects, StudioProject } from '../data/studioData';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const WAVE_BARS = [24, 48, 70, 52, 88, 64, 94, 72, 46, 82, 90, 54, 38, 70, 62, 32];
 
 interface ProjectSlabProps {
   project: StudioProject;
-  index: number;
 }
 
-const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
+const ProjectSlab: React.FC<ProjectSlabProps> = ({ project }) => {
   const navigate = useNavigate();
   const cardRef = useRef<HTMLElement | null>(null);
   const [abyssStage, setAbyssStage] = useState(6);
@@ -42,45 +42,45 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
       data-slab-card
       onMouseMove={handle3DTilt}
       onMouseLeave={reset3DTilt}
-      className="w-full lg:w-[780px] lg:max-w-[78vw] shrink-0 bg-canvas/95 backdrop-blur-md border border-rule-strong/50 rounded-[22px] p-5 sm:p-6 flex flex-col justify-between gap-3.5 transition-transform duration-200 ease-out transform-3d"
+      className="w-[86vw] sm:w-[580px] lg:w-[780px] lg:max-w-[78vw] shrink-0 bg-canvas/95 backdrop-blur-md border border-rule-strong/50 rounded-[20px] sm:rounded-[22px] p-3.5 sm:p-6 flex flex-col justify-between gap-2 sm:gap-3.5 transition-transform duration-200 ease-out transform-3d"
     >
       {/* Top Meta Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-rule">
-        <div className="flex items-center gap-2.5 font-mono text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pb-1.5 sm:pb-2.5 border-b border-rule">
+        <div className="flex items-center gap-2 sm:gap-2.5 font-mono text-[11px] sm:text-xs">
           <span className="text-klein font-semibold tabular-nums">{project.index} / 05</span>
-          <span className="text-ink-muted">{project.discipline}</span>
+          <span className="text-ink-muted truncate">{project.discipline}</span>
         </div>
         {project.award ? (
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-ok bg-emerald-soft px-2.5 py-0.5 rounded-full">
-            <Trophy size={12} weight="fill" aria-hidden="true" />
-            <span>{project.award}</span>
+          <span className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] text-emerald-ok bg-emerald-soft px-2 sm:px-2.5 py-0.5 rounded-full">
+            <Trophy size={11} weight="fill" aria-hidden="true" />
+            <span className="truncate max-w-[170px] sm:max-w-none">{project.award}</span>
           </span>
         ) : (
-          <span className="font-mono text-xs text-ink-muted tabular-nums">{project.year}</span>
+          <span className="font-mono text-[11px] sm:text-xs text-ink-muted tabular-nums">{project.year}</span>
         )}
       </div>
 
       {/* Headline & Concise Prose */}
-      <div className="space-y-1">
+      <div className="space-y-0.5 sm:space-y-1">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-2xl sm:text-[34px] font-semibold tracking-tight text-ink-primary leading-tight">
+          <h3 className="text-xl sm:text-[34px] font-semibold tracking-tight text-ink-primary leading-tight">
             {project.title}
           </h3>
-          <span className="font-mono text-xs text-klein tabular-nums">{project.headlineMetric}</span>
+          <span className="font-mono text-[11px] sm:text-xs text-klein tabular-nums">{project.headlineMetric}</span>
         </div>
-        <p className="font-serif italic text-lg sm:text-xl text-ink-secondary leading-snug">
+        <p className="font-serif italic text-base sm:text-xl text-ink-secondary leading-snug line-clamp-1 sm:line-clamp-none">
           {project.subtitle}
         </p>
-        <p className="text-sm text-ink-secondary leading-relaxed max-w-2xl line-clamp-2">
+        <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed max-w-2xl line-clamp-2">
           {project.summary}
         </p>
       </div>
 
       {/* Live Preview + Interactive Telemetry Specimen per Project */}
       {project.id === 'abyss' && (
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-stretch">
           {project.images?.[0] && (
-            <div className="sm:col-span-5 aspect-video sm:aspect-auto sm:h-full rounded-xl overflow-hidden border border-rule bg-stone">
+            <div className="sm:col-span-5 aspect-[16/9] max-h-24 sm:max-h-none sm:aspect-auto sm:h-full rounded-lg sm:rounded-xl overflow-hidden border border-rule bg-stone">
               <img
                 src={project.images[0]}
                 alt="ABYSS live web portal preview"
@@ -92,30 +92,30 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
           <div
             role="group"
             aria-label="ABYSS 8-stage state machine"
-            className="sm:col-span-7 bg-stone/70 border border-rule rounded-xl p-3 space-y-2"
+            className="sm:col-span-7 bg-stone/70 border border-rule rounded-lg sm:rounded-xl p-2 sm:p-3 space-y-1.5 sm:space-y-2"
           >
-            <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[11px]">
+            <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[10px] sm:text-[11px]">
               <span className="text-ink-muted">8-Stage FSM</span>
               <span className="text-klein font-semibold tabular-nums">3,700 ms → 12 ms</span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1">
+            <div className="grid grid-cols-4 gap-1">
               {project.steps.map((s, sIdx) => (
                 <button
                   key={s.code}
                   type="button"
                   onClick={() => setAbyssStage(sIdx)}
-                  className={`px-2 py-1 rounded-md border text-left font-mono transition-colors ${
+                  className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md border text-left font-mono transition-colors ${
                     abyssStage === sIdx
                       ? 'border-klein bg-klein-soft text-ink-primary'
                       : 'border-rule bg-canvas/80 text-ink-muted hover:text-ink-primary'
                   }`}
                 >
-                  <div className="text-[9px] opacity-70 tabular-nums">{s.code}</div>
-                  <div className="text-[10px] font-semibold truncate">{s.title}</div>
+                  <div className="hidden sm:block text-[9px] opacity-70 tabular-nums">{s.code}</div>
+                  <div className="text-[9px] sm:text-[10px] font-semibold truncate">{s.title}</div>
                 </button>
               ))}
             </div>
-            <p className="text-[11px] font-mono text-ink-primary truncate">
+            <p className="text-[10px] sm:text-[11px] font-mono text-ink-primary truncate">
               <span className="text-klein mr-1">{project.steps[abyssStage].code}:</span>
               {project.steps[abyssStage].detail}
             </p>
@@ -124,12 +124,12 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
       )}
 
       {project.id === 'mom-ai' && (
-        <div className="bg-stone/70 border border-rule rounded-xl p-3.5 space-y-2">
-          <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted">
-            <span>PyTorch Log-Mel VAE Spectrum · Whisper ↔ Sarvam AI</span>
-            <span className="text-klein font-semibold tabular-nums">0.974 SSIM · 14 ms</span>
+        <div className="bg-stone/70 border border-rule rounded-lg sm:rounded-xl p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2">
+          <div className="flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] text-ink-muted">
+            <span className="truncate">Log-Mel VAE · Whisper ↔ Sarvam</span>
+            <span className="text-klein font-semibold tabular-nums shrink-0">0.974 SSIM · 14 ms</span>
           </div>
-          <svg viewBox="0 0 320 56" className="w-full h-14" role="img" aria-label="MOM-ai spectrum">
+          <svg viewBox="0 0 320 56" className="w-full h-10 sm:h-14" role="img" aria-label="MOM-ai spectrum">
             {WAVE_BARS.map((h, i) => (
               <rect
                 key={i}
@@ -147,16 +147,16 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
       )}
 
       {project.id === 'bookmyhall' && project.images && (
-        <div className="space-y-2">
-          <div className="aspect-[16/9] max-h-36 w-full rounded-xl overflow-hidden border border-rule bg-stone">
+        <div className="space-y-1.5 sm:space-y-2">
+          <div className="aspect-[16/9] max-h-24 sm:max-h-36 w-full rounded-lg sm:rounded-xl overflow-hidden border border-rule bg-stone">
             <img
               src={project.images[bookImgIdx]}
               alt={`BookMyHall UI frame ${bookImgIdx + 1}`}
-              loading={index === 0 ? 'eager' : 'lazy'}
+              loading="eager"
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="grid grid-cols-5 gap-1.5">
+          <div className="grid grid-cols-5 gap-1 sm:gap-1.5">
             {project.images.map((src, i) => (
               <button
                 key={src}
@@ -175,14 +175,14 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
       )}
 
       {project.id === 'finexplain' && (
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-stretch">
           {project.images && project.images.length > 0 && (
-            <div className="sm:col-span-6 space-y-1.5">
-              <div className="aspect-video max-h-32 w-full rounded-xl overflow-hidden border border-rule bg-stone">
+            <div className="sm:col-span-6 space-y-1 sm:space-y-1.5">
+              <div className="aspect-video max-h-24 sm:max-h-32 w-full rounded-lg sm:rounded-xl overflow-hidden border border-rule bg-stone">
                 <img
                   src={project.images[finImgIdx]}
                   alt={`FinExplain live UI screen ${finImgIdx + 1}`}
-                  loading="lazy"
+                  loading="eager"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -204,15 +204,15 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
               </div>
             </div>
           )}
-          <div className="sm:col-span-6 bg-stone/70 border border-rule rounded-xl p-3 space-y-1.5 font-mono text-xs flex flex-col justify-center">
-            <div className="flex items-center justify-between text-emerald-ok">
+          <div className="sm:col-span-6 bg-stone/70 border border-rule rounded-lg sm:rounded-xl p-2 sm:p-3 space-y-1 sm:space-y-1.5 font-mono text-xs flex flex-col justify-center">
+            <div className="flex items-center justify-between text-emerald-ok text-[11px] sm:text-xs">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck size={14} weight="fill" aria-hidden="true" />
                 KFS Citation Audit
               </span>
               <span className="text-klein font-semibold tabular-nums">100% Faithful</span>
             </div>
-            <p className="text-ink-primary leading-relaxed text-[11px]">
+            <p className="text-ink-primary leading-relaxed text-[10px] sm:text-[11px]">
               Deterministic Python math + cite{' '}
               <span className="text-klein">[Page 8 · Sec 4.2]</span> with{' '}
               <code className="px-1 py-0.5 rounded bg-canvas border border-rule">&lt;70%</code> HITL routing.
@@ -222,35 +222,35 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
       )}
 
       {project.id === 'researchmind' && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
           {project.steps.map((s) => (
-            <div key={s.code} className="p-2.5 rounded-xl bg-stone/70 border border-rule space-y-1">
-              <div className="font-mono text-[10px] text-klein tabular-nums">{s.code}</div>
-              <div className="font-mono text-xs font-semibold text-ink-primary">{s.title}</div>
-              <div className="text-[11px] text-ink-secondary leading-snug line-clamp-2">{s.detail}</div>
+            <div key={s.code} className="p-2 sm:p-2.5 rounded-lg sm:rounded-xl bg-stone/70 border border-rule space-y-0.5 sm:space-y-1">
+              <div className="font-mono text-[9px] sm:text-[10px] text-klein tabular-nums">{s.code}</div>
+              <div className="font-mono text-[11px] sm:text-xs font-semibold text-ink-primary">{s.title}</div>
+              <div className="text-[10px] sm:text-[11px] text-ink-secondary leading-snug line-clamp-1 sm:line-clamp-2">{s.detail}</div>
             </div>
           ))}
         </div>
       )}
 
       {/* Footer Actions & Metrics */}
-      <div className="pt-2.5 border-t border-rule flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
-          {project.metrics.slice(0, 3).map((m) => (
-            <div key={m.label}>
-              <span className="text-ink-primary font-semibold tabular-nums mr-1.5">{m.value}</span>
-              <span className="text-ink-muted text-[11px]">{m.label}</span>
+      <div className="pt-2 sm:pt-2.5 border-t border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] sm:text-xs">
+          {project.metrics.slice(0, 3).map((m, mIdx) => (
+            <div key={m.label} className={mIdx === 2 ? 'hidden sm:block' : ''}>
+              <span className="text-ink-primary font-semibold tabular-nums mr-1">{m.value}</span>
+              <span className="text-ink-muted text-[10px] sm:text-[11px]">{m.label}</span>
             </div>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
           {project.live && (
             <a
               href={project.live}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 px-3.5 h-9 rounded-full border border-rule hover:border-klein text-ink-primary transition-colors"
+              className="inline-flex items-center gap-1 px-3 sm:px-3.5 h-8 sm:h-9 rounded-full border border-rule hover:border-klein text-ink-primary transition-colors"
             >
               <span>Live</span>
               <ArrowUpRight size={13} aria-hidden="true" />
@@ -260,7 +260,7 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
             href={project.github}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 px-3.5 h-9 rounded-full border border-rule hover:border-klein text-ink-muted hover:text-ink-primary transition-colors"
+            className="inline-flex items-center gap-1 px-3 sm:px-3.5 h-8 sm:h-9 rounded-full border border-rule hover:border-klein text-ink-muted hover:text-ink-primary transition-colors"
           >
             <GithubLogo size={14} aria-hidden="true" />
             <span>Code</span>
@@ -269,7 +269,7 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
             type="button"
             onClick={() => navigate(`/projects/${project.id}`)}
             data-cursor="OPEN STUDY"
-            className="inline-flex items-center gap-1.5 px-4 h-9 rounded-full bg-klein text-klein-ink font-medium"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 h-8 sm:h-9 rounded-full bg-klein text-klein-ink font-medium"
           >
             <span>Case Study</span>
             <ArrowRight size={13} aria-hidden="true" />
@@ -291,28 +291,28 @@ export const StudioProjectsStage: React.FC = () => {
     () => {
       const mm = gsap.matchMedia();
 
-      // Desktop (>= 1024px): Pinned Horizontal 3D Cover-Flow Corridor
-      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+      // Unified Pinned Horizontal 3D Cover-Flow Corridor across Desktop, Tablet, and Mobile
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
         const track = trackRef.current;
         const pinEl = pinRef.current;
         if (!track || !pinEl) return;
 
         const updateCardTransforms = () => {
-          const centerX = window.innerWidth * 0.5;
+          const vw = window.innerWidth;
+          const centerX = vw * 0.5;
+          const maxTilt = vw < 640 ? 6 : 10;
+          const spread = vw < 640 ? vw * 0.85 : vw * 0.55;
           const cards = track.querySelectorAll<HTMLElement>('[data-slab-card]');
           cards.forEach((card) => {
             const rect = card.getBoundingClientRect();
             const cardCenter = rect.left + rect.width * 0.5;
-            const normDist = Math.max(
-              -1,
-              Math.min(1, (cardCenter - centerX) / (window.innerWidth * 0.55))
-            );
-            const rotY = -normDist * 10;
+            const normDist = Math.max(-1, Math.min(1, (cardCenter - centerX) / spread));
+            const rotY = -normDist * maxTilt;
             const scale = 1 - Math.abs(normDist) * 0.05;
             card.style.transform = `perspective(1200px) rotateY(${rotY.toFixed(
               2
             )}deg) scale(${scale.toFixed(3)})`;
-            card.style.opacity = `${(1 - Math.abs(normDist) * 0.25).toFixed(2)}`;
+            card.style.opacity = `${(1 - Math.abs(normDist) * 0.28).toFixed(2)}`;
           });
         };
 
@@ -324,9 +324,9 @@ export const StudioProjectsStage: React.FC = () => {
           scrollTrigger: {
             trigger: pinEl,
             pin: true,
-            scrub: 0.75,
+            scrub: 0.65,
             start: 'top top',
-            end: () => `+=${Math.max(800, getScrollDistance())}`,
+            end: () => `+=${Math.max(850, getScrollDistance() * 1.1)}`,
             invalidateOnRefresh: true,
             onRefresh: () => updateCardTransforms(),
             onUpdate: (self) => {
@@ -350,33 +350,6 @@ export const StudioProjectsStage: React.FC = () => {
         };
       });
 
-      // Mobile & Tablet (< 1024px): Scroll-triggered 3D perspective card reveals + slide tracking
-      mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
-        const cards = gsap.utils.toArray<HTMLElement>('#work [data-slab-card]');
-        cards.forEach((card, idx) => {
-          gsap.fromTo(
-            card,
-            { y: 36, rotateX: 7, scale: 0.96 },
-            {
-              y: 0,
-              rotateX: 0,
-              scale: 1,
-              duration: 0.58,
-              ease: 'power3.out',
-              clearProps: 'transform',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 86%',
-                end: 'bottom 30%',
-                toggleActions: 'play none none reverse',
-                onEnter: () => setActiveSlide(idx),
-                onEnterBack: () => setActiveSlide(idx),
-              },
-            }
-          );
-        });
-      });
-
       return () => mm.revert();
     },
     { scope: sectionRef }
@@ -385,13 +358,13 @@ export const StudioProjectsStage: React.FC = () => {
   const jumpToSlide = (idx: number) => {
     setActiveSlide(idx);
     const st = triggerRef.current;
-    if (st && window.innerWidth >= 1024) {
+    if (st) {
       const targetY = st.start + (st.end - st.start) * (idx / (studioProjects.length - 1));
       window.scrollTo({ top: targetY, behavior: 'smooth' });
       return;
     }
-    const mobileCards = sectionRef.current?.querySelectorAll<HTMLElement>('[data-slab-card]');
-    mobileCards?.[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const cards = sectionRef.current?.querySelectorAll<HTMLElement>('[data-slab-card]');
+    cards?.[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
   };
 
   return (
@@ -404,25 +377,25 @@ export const StudioProjectsStage: React.FC = () => {
     >
       <div
         ref={pinRef}
-        className="lg:h-[100svh] flex flex-col justify-start pt-20 pb-12 lg:pt-[76px] lg:pb-6 overflow-hidden"
+        className="h-[100svh] motion-reduce:h-auto flex flex-col justify-start pt-[68px] sm:pt-[74px] pb-3 lg:pt-[76px] lg:pb-6 overflow-hidden"
       >
-        <div className="max-w-[84rem] w-full mx-auto px-4 sm:px-6 lg:px-10 mb-4 flex flex-wrap items-end justify-between gap-4 shrink-0">
-          <div className="space-y-1">
-            <div className="font-mono text-xs text-klein">02 / Pinned Spatial Corridor</div>
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-ink-primary leading-tight">
+        <div className="max-w-[84rem] w-full mx-auto px-4 sm:px-6 lg:px-10 mb-2.5 sm:mb-4 flex flex-wrap items-end justify-between gap-2.5 sm:gap-4 shrink-0">
+          <div className="space-y-0.5 sm:space-y-1">
+            <div className="font-mono text-[11px] sm:text-xs text-klein">02 / Pinned Spatial Corridor</div>
+            <h2 className="text-xl sm:text-4xl font-semibold tracking-tight text-ink-primary leading-tight">
               Five production{' '}
               <em className="font-serif italic font-normal text-klein">architectures</em>.
             </h2>
           </div>
 
-          <div className="flex items-center gap-1.5 font-mono text-xs tabular-nums">
+          <div className="flex items-center gap-1 sm:gap-1.5 font-mono text-[11px] sm:text-xs tabular-nums">
             {studioProjects.map((p, idx) => (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => jumpToSlide(idx)}
                 aria-label={`Jump to ${p.title}`}
-                className={`px-3 py-1 rounded-full border transition-colors ${
+                className={`px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border transition-colors ${
                   activeSlide === idx
                     ? 'border-klein bg-klein text-klein-ink font-semibold'
                     : 'border-rule bg-canvas/80 text-ink-muted hover:text-ink-primary'
@@ -436,10 +409,10 @@ export const StudioProjectsStage: React.FC = () => {
 
         <div
           ref={trackRef}
-          className="flex flex-col lg:flex-row gap-6 lg:gap-10 px-4 sm:px-6 lg:px-[max(1rem,calc(50vw-min(39vw,390px)))] items-stretch perspective-stage"
+          className="flex flex-row motion-reduce:flex-col gap-4 sm:gap-6 lg:gap-10 px-[7vw] sm:px-[max(1rem,calc(50vw-290px))] lg:px-[max(1rem,calc(50vw-min(39vw,390px)))] items-stretch perspective-stage motion-reduce:overflow-visible"
         >
-          {studioProjects.map((project, idx) => (
-            <ProjectSlab key={project.id} project={project} index={idx} />
+          {studioProjects.map((project) => (
+            <ProjectSlab key={project.id} project={project} />
           ))}
         </div>
       </div>

@@ -53,24 +53,24 @@ export const StudioHero: React.FC = () => {
           <h1 className="text-[clamp(2.15rem,0.95rem+3.4vw,4.6rem)] leading-[0.95] tracking-[-0.036em] font-semibold text-ink-primary">
             <span className="block overflow-hidden">
               <span data-hero-line className="inline-block">
-                Engineering{' '}
+                Building{' '}
                 <em className="font-serif italic font-normal text-klein pr-2">
-                  perception
+                  agentic
                 </em>
               </span>
             </span>
             <span className="block overflow-hidden">
               <span data-hero-line className="inline-block">
-                from neural weights
+                systems that see,
               </span>
             </span>
             <span className="block overflow-hidden">
               <span data-hero-line className="inline-block">
-                to{' '}
-                <em className="font-serif italic font-normal text-klein pr-2">
-                  production
-                </em>{' '}
-                edges.
+                reason, and{' '}
+                <em className="font-serif italic font-normal text-klein pr-1">
+                  scale
+                </em>
+                .
               </span>
             </span>
           </h1>
@@ -80,9 +80,9 @@ export const StudioHero: React.FC = () => {
             className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-rule"
           >
             <p className="text-sm sm:text-base text-ink-primary/85 max-w-lg leading-relaxed">
-              YOLOv9 detection &amp; ONNX pipelines on NVIDIA Jetson Orin, hybrid retrieval
-              agents (<strong className="text-ink-primary font-medium">0.88 MRR, 12 ms</strong>{' '}
-              Redis cache), and low-latency FastAPI systems.
+              Training real-time computer vision at{' '}
+              <strong className="text-ink-primary font-medium">AI4M</strong>, orchestrating
+              citation-grounded AI agents, and shipping resilient full-stack Python systems.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">

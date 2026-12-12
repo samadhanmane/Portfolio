@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Samadhan Mane — AI Systems &amp; Computer Vision Studio</title>
+    <title>Samadhan Mane — Interactive 3D AI Systems Studio</title>
     <meta
       name="description"
-      content="Portfolio of Samadhan Mane — AI/ML Engineering Intern at AI4M building YOLOv9 edge vision systems on NVIDIA Jetson, hybrid RAG pipelines, and full-stack software."
+      content="Spatial 3D engineering portfolio of Samadhan Mane — AI/ML Engineering Intern at AI4M building YOLOv9 Jetson edge systems, hybrid RAG pipelines, and neural audio tooling."
     />
     <meta name="author" content="Samadhan Dayanand Mane" />
-    <meta name="theme-color" content="#EAE6DF" />
+    <meta name="theme-color" content="#07080B" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -19,15 +19,13 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('sm-studio-theme');
-          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          var saved = localStorage.getItem('sm-studio-theme-v2');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
           document.documentElement.setAttribute('data-theme', theme);
-          if (theme === 'dark') {
-            document.documentElement.classList.add('dark');
-          }
+          document.documentElement.classList.toggle('dark', theme === 'dark');
           document.documentElement.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#111214' : '#EAE6DF');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#07080B' : '#EAE6DF');
         } catch (e) {}
       })();
     </script>

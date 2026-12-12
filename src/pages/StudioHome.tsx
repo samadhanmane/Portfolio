@@ -2,13 +2,15 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import Lenis from 'lenis';
 import { useLocation } from 'react-router-dom';
+import SpatialCanvas from '../components/SpatialCanvas';
 import StudioNav from '../components/StudioNav';
 import StudioHero from '../components/StudioHero';
-import StudioExperience from '../components/StudioExperience';
-import StudioProjects from '../components/StudioProjects';
+import StudioExperienceTimeline from '../components/StudioExperienceTimeline';
+import StudioProjectsStage from '../components/StudioProjectsStage';
 import StudioLedger from '../components/StudioLedger';
-import StudioStack from '../components/StudioStack';
+import StudioStack3D from '../components/StudioStack3D';
 import StudioContact from '../components/StudioContact';
 import StudioFooter from '../components/StudioFooter';
 
@@ -16,13 +18,50 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const StudioHome: React.FC = () => {
   const scopeRef = useRef<HTMLDivElement | null>(null);
+  const scrollProgressRef = useRef(0);
+  const scrollVelocityRef = useRef(0);
   const location = useLocation();
+
+  // Lenis inertial smooth scroll synced tightly to GSAP ScrollTrigger & Three.js uniforms
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      const onNativeScroll = () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollProgressRef.current = window.scrollY / max;
+      };
+      window.addEventListener('scroll', onNativeScroll, { passive: true });
+      return () => window.removeEventListener('scroll', onNativeScroll);
+    }
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+    });
+
+    lenis.on('scroll', (data: { progress: number; velocity: number }) => {
+      scrollProgressRef.current = data.progress;
+      scrollVelocityRef.current = data.velocity;
+      ScrollTrigger.update();
+    });
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+    };
+  }, []);
 
   useEffect(() => {
     if (!location.hash) return;
     const target = document.getElementById(location.hash.slice(1));
     if (target) {
-      window.setTimeout(() => target.scrollIntoView(), 60);
+      window.setTimeout(() => target.scrollIntoView(), 80);
     }
   }, [location.hash]);
 
@@ -30,7 +69,6 @@ const StudioHome: React.FC = () => {
     () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Monumental masked line upward reveal (cydstumpel / dennissnellenberg feel)
         gsap.from('[data-hero-line]', {
           yPercent: 105,
           duration: 0.72,
@@ -47,9 +85,8 @@ const StudioHome: React.FC = () => {
           clearProps: 'transform',
         });
 
-        // Subtle portrait vertical scrub parallax
         gsap.to('[data-hero-parallax]', {
-          y: -28,
+          y: -36,
           ease: 'none',
           scrollTrigger: {
             trigger: '[data-hero-parallax]',
@@ -57,21 +94,6 @@ const StudioHome: React.FC = () => {
             end: 'bottom top',
             scrub: 0.9,
           },
-        });
-
-        // Editorial chapter section entrances
-        gsap.utils.toArray<HTMLElement>('[data-reveal-section]').forEach((el) => {
-          gsap.from(el, {
-            y: 26,
-            duration: 0.6,
-            ease: 'power3.out',
-            clearProps: 'transform',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 86%',
-              once: true,
-            },
-          });
         });
       });
 
@@ -81,14 +103,18 @@ const StudioHome: React.FC = () => {
   );
 
   return (
-    <div ref={scopeRef} className="min-h-screen bg-plaster text-ink-primary flex flex-col">
+    <div ref={scopeRef} className="relative min-h-screen bg-plaster text-ink-primary flex flex-col">
+      <SpatialCanvas
+        scrollProgressRef={scrollProgressRef}
+        scrollVelocityRef={scrollVelocityRef}
+      />
       <StudioNav />
-      <main id="studio-main" tabIndex={-1} className="flex-1 outline-none">
+      <main id="studio-main" tabIndex={-1} className="relative z-10 flex-1 outline-none">
         <StudioHero />
-        <StudioExperience />
-        <StudioProjects />
+        <StudioExperienceTimeline />
+        <StudioProjectsStage />
         <StudioLedger />
-        <StudioStack />
+        <StudioStack3D />
         <StudioContact />
       </main>
       <StudioFooter />

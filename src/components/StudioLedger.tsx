@@ -10,24 +10,24 @@ export const StudioLedger: React.FC = () => {
     <section
       id="ledger"
       tabIndex={-1}
-      className="py-20 sm:py-28 border-b border-rule max-w-[82rem] mx-auto px-4 sm:px-6 lg:px-10"
+      className="relative z-10 py-20 sm:py-28 border-b border-rule max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-10"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-rule" data-reveal-section>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-rule">
         <div className="space-y-3 max-w-2xl">
-          <div className="font-mono text-xs text-klein">03 / Open Source &amp; Outcomes</div>
+          <div className="font-mono text-xs text-klein">03 / Open Source &amp; Recognition</div>
           <h2 className="studio-h2 text-ink-primary">
-            Upstream patches &amp;{' '}
+            Upstream fixes &amp;{' '}
             <em className="font-serif italic font-normal text-klein">verified wins</em>.
           </h2>
         </div>
-        <span className="font-mono text-xs text-ink-muted">Click row to expand patch notes</span>
+        <span className="font-mono text-xs text-ink-muted">Expand row for patch verification</span>
       </div>
 
       <div className="divide-y divide-rule border-b border-rule">
         {studioLedger.map((entry) => {
           const isOpen = openId === entry.id;
           return (
-            <div key={entry.id} className="py-6 sm:py-8">
+            <div key={entry.id} className="py-7 sm:py-8">
               <button
                 type="button"
                 onClick={() => setOpenId(isOpen ? '' : entry.id)}
@@ -36,7 +36,7 @@ export const StudioLedger: React.FC = () => {
               >
                 <div className="flex items-baseline gap-3 shrink-0">
                   <span className="font-mono text-xs text-klein">{entry.kind}</span>
-                  <span className="text-lg sm:text-xl font-semibold text-ink-primary group-hover:text-klein transition-colors">
+                  <span className="text-lg sm:text-2xl font-semibold text-ink-primary group-hover:text-klein transition-colors">
                     {entry.title}
                   </span>
                 </div>
@@ -61,7 +61,7 @@ export const StudioLedger: React.FC = () => {
                     transition={{ duration: 0.2, ease: 'easeOut' }}
                     className="overflow-hidden"
                   >
-                    <div className="pt-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div className="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
                       <p className="lg:col-span-5 text-sm sm:text-base text-ink-secondary leading-relaxed">
                         {entry.summary}
                       </p>
@@ -88,7 +88,7 @@ export const StudioLedger: React.FC = () => {
                             href={entry.secondaryLink}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 px-4 h-9 rounded-full border border-rule bg-canvas text-ink-primary hover:border-klein transition-colors"
+                            className="inline-flex items-center gap-1.5 px-4 h-9 rounded-full border border-rule text-ink-primary hover:border-klein transition-colors"
                           >
                             <span>{entry.secondaryLabel}</span>
                             <ArrowUpRight size={13} aria-hidden="true" />

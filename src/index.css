@@ -39,15 +39,33 @@
 @tailwind utilities;
 
 @layer base {
-  /* Primary: Warm Museum Plaster + Electric Cobalt */
+  /* Default: Spatial 3D Obsidian Void */
   :root,
+  .dark,
+  html[data-theme='dark'] {
+    --studio-bg: #07080B;
+    --studio-card: #0E1016;
+    --studio-recessed: #151822;
+    --studio-ink: #F4F1EB;
+    --studio-ink-2: #B8B5AC;
+    --studio-muted: #8C8980;
+    --studio-accent: #5D87FF;
+    --studio-accent-ink: #060914;
+    --studio-accent-soft: rgba(93, 135, 255, 0.14);
+    --studio-ok: #34D399;
+    --studio-ok-soft: rgba(52, 211, 153, 0.12);
+    --studio-border: rgba(244, 241, 235, 0.12);
+    --studio-border-strong: rgba(244, 241, 235, 0.34);
+  }
+
+  /* Daylight Plaster Mode Toggle */
   html[data-theme='light'] {
     --studio-bg: #EAE6DF;
-    --studio-card: #F7F5F0;
-    --studio-recessed: #DDD7CC;
+    --studio-card: #F6F4EF;
+    --studio-recessed: #DCD6CA;
     --studio-ink: #111110;
     --studio-ink-2: #44423D;
-    --studio-muted: #58544C;
+    --studio-muted: #59554D;
     --studio-accent: #1E40FF;
     --studio-accent-ink: #FFFFFF;
     --studio-accent-soft: rgba(30, 64, 255, 0.1);
@@ -57,38 +75,13 @@
     --studio-border-strong: rgba(17, 17, 16, 0.36);
   }
 
-  /* Secondary Invert: Dark Charcoal Ink + Luminous Periwinkle */
-  .dark,
-  html[data-theme='dark'] {
-    --studio-bg: #111214;
-    --studio-card: #18191D;
-    --studio-recessed: #22242A;
-    --studio-ink: #F2EFE9;
-    --studio-ink-2: #C0BDB5;
-    --studio-muted: #98958D;
-    --studio-accent: #7896FF;
-    --studio-accent-ink: #0C1022;
-    --studio-accent-soft: rgba(120, 150, 255, 0.14);
-    --studio-ok: #34D399;
-    --studio-ok-soft: rgba(52, 211, 153, 0.12);
-    --studio-border: rgba(242, 239, 233, 0.12);
-    --studio-border-strong: rgba(242, 239, 233, 0.32);
-  }
-
   html {
-    scroll-behavior: smooth;
     scroll-padding-block-start: 5.5rem;
     font-family: 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--studio-bg);
     color: var(--studio-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 
   body {
@@ -133,22 +126,30 @@
 
 @layer utilities {
   .studio-display {
-    font-size: clamp(2.85rem, 1.4rem + 5.2vw, 6.1rem);
-    line-height: 0.96;
-    letter-spacing: -0.036em;
+    font-size: clamp(2.85rem, 1.35rem + 5.6vw, 6.75rem);
+    line-height: 0.94;
+    letter-spacing: -0.038em;
     font-weight: 600;
   }
 
   .studio-h2 {
-    font-size: clamp(2rem, 1.25rem + 2.6vw, 3.5rem);
-    line-height: 1.04;
-    letter-spacing: -0.028em;
+    font-size: clamp(2.1rem, 1.25rem + 2.8vw, 3.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
     font-weight: 600;
     text-wrap: balance;
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  .perspective-stage {
+    perspective: 1200px;
+  }
+
+  .transform-3d {
+    transform-style: preserve-3d;
   }
 
   .dotted-rule {
@@ -161,7 +162,7 @@
   .marquee-track {
     display: flex;
     width: max-content;
-    animation: marqueeLoop 34s linear infinite;
+    animation: marqueeLoop 30s linear infinite;
   }
 
   @media (hover: hover) {

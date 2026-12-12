@@ -4,9 +4,9 @@ import { StudioTheme, StudioThemeContext } from '../hooks/useStudioTheme';
 export const StudioThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<StudioTheme>(() => {
     if (typeof document !== 'undefined') {
-      return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {
@@ -18,13 +18,13 @@ export const StudioThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#111214' : '#EAE6DF');
+      meta.setAttribute('content', theme === 'dark' ? '#07080B' : '#EAE6DF');
     }
 
     try {
-      localStorage.setItem('sm-studio-theme', theme);
+      localStorage.setItem('sm-studio-theme-v2', theme);
     } catch {
-      // ignore storage failure
+      // ignore storage error
     }
 
     void root.offsetHeight;
@@ -32,7 +32,7 @@ export const StudioThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
     return () => cancelAnimationFrame(raf);
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   return (
     <StudioThemeContext.Provider value={{ theme, toggleTheme }}>

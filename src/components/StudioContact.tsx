@@ -31,24 +31,24 @@ export const StudioContact: React.FC = () => {
     <section
       id="contact"
       tabIndex={-1}
-      className="py-20 sm:py-28 max-w-[82rem] mx-auto px-4 sm:px-6 lg:px-10"
+      className="relative z-10 py-24 sm:py-32 max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-10"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div className="lg:col-span-6 space-y-6" data-reveal-section>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="lg:col-span-6 space-y-6">
           <div className="font-mono text-xs text-klein">05 / Connect</div>
           <h2 className="studio-display text-ink-primary leading-none">
             Let’s build something{' '}
-            <em className="font-serif italic font-normal text-klein">measured</em>.
+            <em className="font-serif italic font-normal text-klein">enduring</em>.
           </h2>
           <p className="text-base text-ink-secondary leading-relaxed max-w-md">
-            Available for AI/ML engineering roles, edge vision deployments, and production RAG collaborations.
+            Available for AI/ML engineering roles, NVIDIA Jetson vision pipelines, and agentic systems collaborations.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-2 px-4 h-11 rounded-full bg-canvas border border-rule hover:border-klein font-mono text-xs text-ink-primary transition-colors"
+              className="inline-flex items-center gap-2 px-4 h-11 rounded-full border border-rule-strong/60 hover:border-klein font-mono text-xs text-ink-primary transition-colors"
             >
               {copied ? <Check size={15} className="text-emerald-ok" /> : <Copy size={15} />}
               <span>{copied ? 'Copied Email' : studioProfile.email}</span>
@@ -57,7 +57,7 @@ export const StudioContact: React.FC = () => {
               href={studioProfile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full border border-rule bg-canvas font-mono text-xs text-ink-primary hover:border-klein transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full border border-rule font-mono text-xs text-ink-primary hover:border-klein transition-colors"
             >
               <span>LinkedIn</span>
               <ArrowUpRight size={14} aria-hidden="true" />
@@ -66,7 +66,7 @@ export const StudioContact: React.FC = () => {
               href={studioProfile.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full border border-rule bg-canvas font-mono text-xs text-ink-primary hover:border-klein transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full border border-rule font-mono text-xs text-ink-primary hover:border-klein transition-colors"
             >
               <span>GitHub</span>
               <ArrowUpRight size={14} aria-hidden="true" />
@@ -74,13 +74,11 @@ export const StudioContact: React.FC = () => {
           </div>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="lg:col-span-6 bg-canvas border border-rule rounded-2xl p-6 sm:p-8 space-y-4"
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Unboxed Hairline Architectural Drafting Inputs */}
+        <form onSubmit={handleSubmit} className="lg:col-span-6 space-y-6 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label htmlFor="st-name" className="block font-mono text-xs text-ink-muted mb-1.5">
+              <label htmlFor="st-name" className="block font-mono text-xs text-ink-muted mb-1">
                 Name
               </label>
               <input
@@ -90,11 +88,11 @@ export const StudioContact: React.FC = () => {
                 value={form.name}
                 onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
                 placeholder="Alex Rivera"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-plaster border border-rule-strong text-base text-ink-primary focus:border-klein"
+                className="w-full py-3 bg-transparent border-0 border-b border-rule-strong text-base text-ink-primary placeholder:text-ink-muted/60 focus:border-klein focus:outline-none transition-colors"
               />
             </div>
             <div>
-              <label htmlFor="st-email" className="block font-mono text-xs text-ink-muted mb-1.5">
+              <label htmlFor="st-email" className="block font-mono text-xs text-ink-muted mb-1">
                 Email
               </label>
               <input
@@ -104,31 +102,31 @@ export const StudioContact: React.FC = () => {
                 value={form.email}
                 onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
                 placeholder="alex@company.com"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-plaster border border-rule-strong text-base text-ink-primary focus:border-klein"
+                className="w-full py-3 bg-transparent border-0 border-b border-rule-strong text-base text-ink-primary placeholder:text-ink-muted/60 focus:border-klein focus:outline-none transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="st-msg" className="block font-mono text-xs text-ink-muted mb-1.5">
+            <label htmlFor="st-msg" className="block font-mono text-xs text-ink-muted mb-1">
               Message
             </label>
             <textarea
               id="st-msg"
-              rows={4}
+              rows={3}
               required
               value={form.message}
               onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
               placeholder="Share details on the role, problem scope, or collaboration…"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-plaster border border-rule-strong text-base text-ink-primary focus:border-klein resize-y"
+              className="w-full py-3 bg-transparent border-0 border-b border-rule-strong text-base text-ink-primary placeholder:text-ink-muted/60 focus:border-klein focus:outline-none transition-colors resize-y"
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <button
               type="submit"
               data-cursor="SEND"
-              className="inline-flex items-center gap-2 px-6 h-11 rounded-full bg-klein text-klein-ink font-mono text-xs font-medium hover:opacity-95"
+              className="inline-flex items-center gap-2 px-6 h-11 rounded-full bg-klein text-klein-ink font-mono text-xs font-semibold hover:opacity-95"
             >
               <PaperPlaneTilt size={15} aria-hidden="true" />
               <span>Compose Note</span>

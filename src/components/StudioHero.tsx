@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowDownRight, ArrowUpRight, Sparkle } from '@phosphor-icons/react';
 import { studioProfile } from '../data/studioData';
-import { HeroAvatar3D } from './HeroAvatar3D';
+import { HeroNeuralEngine } from './HeroNeuralEngine';
 
 const MARQUEE_ITEMS = [
   'YOLOV9 EDGE VISION',
@@ -33,8 +33,8 @@ export const StudioHero: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Monumental Typographic Statement (Sized to fit 800px laptop + 900px desktop cleanly) */}
-      <div className="relative max-w-[84rem] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      {/* Main Monumental Typographic Statement + Big Deep Network Inference Stage */}
+      <div className="relative max-w-[84rem] w-full mx-auto px-4 sm:px-6 lg:px-10 py-5 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-x-4 inset-y-2 -z-10 rounded-3xl"
@@ -44,13 +44,13 @@ export const StudioHero: React.FC = () => {
           }}
         />
 
-        <div className="lg:col-span-9 min-w-0 space-y-5 sm:space-y-6">
+        <div className="lg:col-span-7 min-w-0 space-y-5 sm:space-y-6">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-ink-muted" data-hero-item>
             <Sparkle size={13} className="text-klein" aria-hidden="true" />
             <span>{studioProfile.fullName} — Computer Engineering ’27</span>
           </div>
 
-          <h1 className="text-[clamp(2.5rem,1.2rem+4.8vw,5.75rem)] leading-[0.95] tracking-[-0.036em] font-semibold text-ink-primary">
+          <h1 className="text-[clamp(2.15rem,0.95rem+3.4vw,4.6rem)] leading-[0.95] tracking-[-0.036em] font-semibold text-ink-primary">
             <span className="block overflow-hidden">
               <span data-hero-line className="inline-block">
                 Engineering{' '}
@@ -107,13 +107,13 @@ export const StudioHero: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Interactive 3D Sculpted Avatar Element */}
+        {/* Right Large Interactive 3D Deep Neural Network Inference Stage */}
         <div
-          className="lg:col-span-3 flex justify-center lg:justify-end items-center"
+          className="lg:col-span-5 flex justify-center items-center w-full"
           data-hero-item
           data-hero-parallax
         >
-          <HeroAvatar3D />
+          <HeroNeuralEngine />
         </div>
       </div>
 

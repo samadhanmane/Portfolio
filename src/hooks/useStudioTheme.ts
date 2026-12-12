@@ -8,7 +8,7 @@ export interface StudioThemeContextValue {
 }
 
 export const StudioThemeContext = createContext<StudioThemeContextValue>({
-  theme: 'light',
+  theme: 'dark',
   toggleTheme: () => {},
 });
 

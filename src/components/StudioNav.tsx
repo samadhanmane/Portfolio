@@ -140,7 +140,7 @@ export const StudioNav: React.FC = () => {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={theme === 'light' ? 'Switch to dark studio mode' : 'Switch to plaster light mode'}
+              aria-label={theme === 'light' ? 'Switch to night mode' : 'Switch to daylight mode'}
               className="w-9 h-9 rounded-full border border-rule bg-canvas flex items-center justify-center text-ink-primary hover:border-klein transition-colors"
             >
               {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}

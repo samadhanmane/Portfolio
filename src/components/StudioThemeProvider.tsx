@@ -18,11 +18,11 @@ export const StudioThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#07080B' : '#EAE6DF');
+      meta.setAttribute('content', theme === 'dark' ? '#07080B' : '#F5F4F0');
     }
 
     try {
-      localStorage.setItem('sm-studio-theme-v2', theme);
+      localStorage.setItem('sm-studio-night-default', theme);
     } catch {
       // ignore storage error
     }

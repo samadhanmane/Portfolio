@@ -44,7 +44,6 @@ export const StudioHero: React.FC = () => {
           <span>
             {studioProfile.coords} · {studioProfile.location}
           </span>
-          <span className="hidden sm:inline text-klein">3D Neural Field Active</span>
         </div>
       </div>
 
@@ -99,10 +98,10 @@ export const StudioHero: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
                 href="#work"
-                data-cursor="3D STAGE"
+                data-cursor="PROJECTS"
                 className="inline-flex items-center gap-2 px-5 h-11 rounded-full bg-klein text-klein-ink font-sans text-sm font-semibold hover:opacity-95 transition-opacity"
               >
-                <span>Enter 3D Showcase</span>
+                <span>Explore Projects</span>
                 <ArrowDownRight size={16} weight="bold" aria-hidden="true" />
               </a>
               <a

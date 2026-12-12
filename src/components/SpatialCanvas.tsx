@@ -222,14 +222,16 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
 
       const isDark = themeRef.current === 'dark';
       if (isDark) {
+        uniforms.uPointSize.value = 7.2;
         uniforms.uPrimaryColor.value.set('#5D87FF');
         uniforms.uAccentColor.value.set('#E8B55D');
         uniforms.uAlphaScale.value = 0.62;
         pointsMat.blending = THREE.AdditiveBlending;
       } else {
-        uniforms.uPrimaryColor.value.set('#1E40FF');
-        uniforms.uAccentColor.value.set('#111110');
-        uniforms.uAlphaScale.value = 0.34;
+        uniforms.uPointSize.value = 5.4;
+        uniforms.uPrimaryColor.value.set('#4C70E8');
+        uniforms.uAccentColor.value.set('#9E7F4F');
+        uniforms.uAlphaScale.value = 0.24;
         pointsMat.blending = THREE.NormalBlending;
       }
 

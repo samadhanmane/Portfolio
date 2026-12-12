@@ -20,6 +20,7 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
   const cardRef = useRef<HTMLElement | null>(null);
   const [abyssStage, setAbyssStage] = useState(6);
   const [bookImgIdx, setBookImgIdx] = useState(0);
+  const [finImgIdx, setFinImgIdx] = useState(0);
 
   const handle3DTilt = (e: React.MouseEvent<HTMLElement>) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !cardRef.current) return;
@@ -75,38 +76,50 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
         </p>
       </div>
 
-      {/* Compact Specimen Stage Guaranteed to Fit <= 800px Viewports */}
+      {/* Live Preview + Interactive Telemetry Specimen per Project */}
       {project.id === 'abyss' && (
-        <div
-          role="group"
-          aria-label="ABYSS 8-stage state machine"
-          className="bg-stone/70 border border-rule rounded-xl p-3 space-y-2"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-            <span className="text-ink-muted">8-Stage Agentic FSM · Click to inspect</span>
-            <span className="text-klein font-semibold tabular-nums">3,700 ms → 12 ms</span>
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+          {project.images?.[0] && (
+            <div className="sm:col-span-5 aspect-video sm:aspect-auto sm:h-full rounded-xl overflow-hidden border border-rule bg-stone">
+              <img
+                src={project.images[0]}
+                alt="ABYSS live web portal preview"
+                loading="eager"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
+          <div
+            role="group"
+            aria-label="ABYSS 8-stage state machine"
+            className="sm:col-span-7 bg-stone/70 border border-rule rounded-xl p-3 space-y-2"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[11px]">
+              <span className="text-ink-muted">8-Stage FSM</span>
+              <span className="text-klein font-semibold tabular-nums">3,700 ms → 12 ms</span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1">
+              {project.steps.map((s, sIdx) => (
+                <button
+                  key={s.code}
+                  type="button"
+                  onClick={() => setAbyssStage(sIdx)}
+                  className={`px-2 py-1 rounded-md border text-left font-mono transition-colors ${
+                    abyssStage === sIdx
+                      ? 'border-klein bg-klein-soft text-ink-primary'
+                      : 'border-rule bg-canvas/80 text-ink-muted hover:text-ink-primary'
+                  }`}
+                >
+                  <div className="text-[9px] opacity-70 tabular-nums">{s.code}</div>
+                  <div className="text-[10px] font-semibold truncate">{s.title}</div>
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] font-mono text-ink-primary truncate">
+              <span className="text-klein mr-1">{project.steps[abyssStage].code}:</span>
+              {project.steps[abyssStage].detail}
+            </p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-            {project.steps.map((s, sIdx) => (
-              <button
-                key={s.code}
-                type="button"
-                onClick={() => setAbyssStage(sIdx)}
-                className={`px-2.5 py-1.5 rounded-lg border text-left font-mono transition-colors ${
-                  abyssStage === sIdx
-                    ? 'border-klein bg-klein-soft text-ink-primary'
-                    : 'border-rule bg-canvas/80 text-ink-muted hover:text-ink-primary'
-                }`}
-              >
-                <div className="text-[10px] opacity-70 tabular-nums">{s.code}</div>
-                <div className="text-[11px] font-semibold truncate">{s.title}</div>
-              </button>
-            ))}
-          </div>
-          <p className="text-xs font-mono text-ink-primary truncate">
-            <span className="text-klein mr-1.5">{project.steps[abyssStage].code}:</span>
-            {project.steps[abyssStage].detail}
-          </p>
         </div>
       )}
 
@@ -162,19 +175,49 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
       )}
 
       {project.id === 'finexplain' && (
-        <div className="bg-stone/70 border border-rule rounded-xl p-3.5 space-y-1.5 font-mono text-xs">
-          <div className="flex items-center justify-between text-emerald-ok">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck size={14} weight="fill" aria-hidden="true" />
-              Credit &amp; KFS Audit Provenance
-            </span>
-            <span className="text-klein font-semibold tabular-nums">100% Faithfulness · 67 Tests</span>
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+          {project.images && project.images.length > 0 && (
+            <div className="sm:col-span-6 space-y-1.5">
+              <div className="aspect-video max-h-32 w-full rounded-xl overflow-hidden border border-rule bg-stone">
+                <img
+                  src={project.images[finImgIdx]}
+                  alt={`FinExplain live UI screen ${finImgIdx + 1}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="flex items-center gap-1.5 font-mono text-[10px]">
+                {['Conflict Analyzer', 'Hero Overview'].map((label, idx) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setFinImgIdx(idx)}
+                    className={`px-2 py-0.5 rounded border ${
+                      finImgIdx === idx
+                        ? 'border-klein bg-klein-soft text-ink-primary'
+                        : 'border-rule text-ink-muted hover:text-ink-primary'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="sm:col-span-6 bg-stone/70 border border-rule rounded-xl p-3 space-y-1.5 font-mono text-xs flex flex-col justify-center">
+            <div className="flex items-center justify-between text-emerald-ok">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck size={14} weight="fill" aria-hidden="true" />
+                KFS Citation Audit
+              </span>
+              <span className="text-klein font-semibold tabular-nums">100% Faithful</span>
+            </div>
+            <p className="text-ink-primary leading-relaxed text-[11px]">
+              Deterministic Python math + cite{' '}
+              <span className="text-klein">[Page 8 · Sec 4.2]</span> with{' '}
+              <code className="px-1 py-0.5 rounded bg-canvas border border-rule">&lt;70%</code> HITL routing.
+            </p>
           </div>
-          <p className="text-ink-primary leading-relaxed">
-            Deterministic Python fee computation + verbatim cite{' '}
-            <span className="text-klein">[Sanction Letter, p.14 · Sec 4.2]</span> with{' '}
-            <code className="px-1.5 py-0.5 rounded bg-canvas border border-rule">&lt;70%</code> HITL routing.
-          </p>
         </div>
       )}
 
@@ -225,7 +268,7 @@ const ProjectSlab: React.FC<ProjectSlabProps> = ({ project, index }) => {
           <button
             type="button"
             onClick={() => navigate(`/projects/${project.id}`)}
-            data-cursor="OPEN 3D STUDY"
+            data-cursor="OPEN STUDY"
             className="inline-flex items-center gap-1.5 px-4 h-9 rounded-full bg-klein text-klein-ink font-medium"
           >
             <span>Case Study</span>
@@ -248,6 +291,7 @@ export const StudioProjectsStage: React.FC = () => {
     () => {
       const mm = gsap.matchMedia();
 
+      // Desktop (>= 1024px): Pinned Horizontal 3D Cover-Flow Corridor
       mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
         const track = trackRef.current;
         const pinEl = pinRef.current;
@@ -306,6 +350,33 @@ export const StudioProjectsStage: React.FC = () => {
         };
       });
 
+      // Mobile & Tablet (< 1024px): Scroll-triggered 3D perspective card reveals + slide tracking
+      mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+        const cards = gsap.utils.toArray<HTMLElement>('#work [data-slab-card]');
+        cards.forEach((card, idx) => {
+          gsap.fromTo(
+            card,
+            { y: 36, rotateX: 7, scale: 0.96 },
+            {
+              y: 0,
+              rotateX: 0,
+              scale: 1,
+              duration: 0.58,
+              ease: 'power3.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 86%',
+                end: 'bottom 30%',
+                toggleActions: 'play none none reverse',
+                onEnter: () => setActiveSlide(idx),
+                onEnterBack: () => setActiveSlide(idx),
+              },
+            }
+          );
+        });
+      });
+
       return () => mm.revert();
     },
     { scope: sectionRef }
@@ -314,10 +385,13 @@ export const StudioProjectsStage: React.FC = () => {
   const jumpToSlide = (idx: number) => {
     setActiveSlide(idx);
     const st = triggerRef.current;
-    if (st) {
+    if (st && window.innerWidth >= 1024) {
       const targetY = st.start + (st.end - st.start) * (idx / (studioProjects.length - 1));
       window.scrollTo({ top: targetY, behavior: 'smooth' });
+      return;
     }
+    const mobileCards = sectionRef.current?.querySelectorAll<HTMLElement>('[data-slab-card]');
+    mobileCards?.[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   return (
@@ -328,7 +402,6 @@ export const StudioProjectsStage: React.FC = () => {
       aria-label="Selected Systems 3D Corridor"
       className="relative z-10 border-b border-rule"
     >
-      {/* Inner container pinned directly at top:0 so #work section anchor stays unaffected */}
       <div
         ref={pinRef}
         className="lg:h-[100svh] flex flex-col justify-start pt-20 pb-12 lg:pt-[76px] lg:pb-6 overflow-hidden"

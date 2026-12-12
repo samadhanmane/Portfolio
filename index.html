@@ -8,7 +8,7 @@
       name="description"
       content="Spatial 3D engineering portfolio of Samadhan Mane — AI/ML Engineering Intern at AI4M building YOLOv9 Jetson edge systems, hybrid RAG pipelines, and neural audio tooling."
     />
-    <meta name="author" content="Samadhan Dayanand Mane" />
+    <meta name="author" content="Samadhan Mane" />
     <meta name="theme-color" content="#07080B" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -19,13 +19,13 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('sm-studio-theme-v2');
+          var saved = localStorage.getItem('sm-studio-night-default');
           var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
           document.documentElement.setAttribute('data-theme', theme);
           document.documentElement.classList.toggle('dark', theme === 'dark');
           document.documentElement.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#07080B' : '#EAE6DF');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#07080B' : '#F5F4F0');
         } catch (e) {}
       })();
     </script>

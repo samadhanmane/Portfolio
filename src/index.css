@@ -58,21 +58,21 @@
     --studio-border-strong: rgba(244, 241, 235, 0.34);
   }
 
-  /* Daylight Plaster Mode Toggle */
+  /* Daylight Mode: Crisp Architectural Alabaster + Cobalt */
   html[data-theme='light'] {
-    --studio-bg: #EAE6DF;
-    --studio-card: #F6F4EF;
-    --studio-recessed: #DCD6CA;
-    --studio-ink: #111110;
-    --studio-ink-2: #44423D;
-    --studio-muted: #59554D;
-    --studio-accent: #1E40FF;
+    --studio-bg: #F5F4F0;
+    --studio-card: #FFFFFF;
+    --studio-recessed: #EAE7DF;
+    --studio-ink: #111317;
+    --studio-ink-2: #444750;
+    --studio-muted: #5A5E68;
+    --studio-accent: #1447E6;
     --studio-accent-ink: #FFFFFF;
-    --studio-accent-soft: rgba(30, 64, 255, 0.1);
+    --studio-accent-soft: rgba(20, 71, 230, 0.09);
     --studio-ok: #0E6B47;
-    --studio-ok-soft: rgba(14, 107, 71, 0.11);
-    --studio-border: rgba(17, 17, 16, 0.14);
-    --studio-border-strong: rgba(17, 17, 16, 0.36);
+    --studio-ok-soft: rgba(14, 107, 71, 0.1);
+    --studio-border: rgba(17, 19, 23, 0.13);
+    --studio-border-strong: rgba(17, 19, 23, 0.34);
   }
 
   html {

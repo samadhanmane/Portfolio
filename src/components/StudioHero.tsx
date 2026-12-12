@@ -51,7 +51,11 @@ export const StudioHero: React.FC = () => {
       <div className="relative max-w-[84rem] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-4 inset-y-2 -z-10 bg-gradient-to-r from-plaster/90 via-plaster/50 to-transparent rounded-3xl"
+          className="pointer-events-none absolute -inset-x-4 inset-y-2 -z-10 rounded-3xl"
+          style={{
+            background:
+              'linear-gradient(90deg, color-mix(in srgb, var(--studio-bg) 72%, transparent) 0%, color-mix(in srgb, var(--studio-bg) 38%, transparent) 55%, transparent 90%)',
+          }}
         />
 
         <div className="lg:col-span-9 min-w-0 space-y-5 sm:space-y-6">
@@ -108,7 +112,7 @@ export const StudioHero: React.FC = () => {
                 href={studioProfile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full border border-rule bg-plaster/70 hover:border-klein font-mono text-xs text-ink-primary transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full border border-rule-strong/50 bg-canvas hover:border-klein font-mono text-xs text-ink-primary transition-colors"
               >
                 <span>GitHub</span>
                 <ArrowUpRight size={14} aria-hidden="true" />

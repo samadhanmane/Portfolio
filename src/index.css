@@ -58,21 +58,21 @@
     --studio-border-strong: rgba(243, 239, 233, 0.42);
   }
 
-  /* Daylight Mode: Warm Travertine Paper + Deep Architectural Sienna */
+  /* Daylight Mode: Warm Sandstone Travertine + Deep Baked Terracotta (Zero pure white) */
   html[data-theme='light'] {
-    --studio-bg: #EFECE4;
-    --studio-card: #F8F6F0;
-    --studio-recessed: #E3DFD3;
-    --studio-ink: #161412;
-    --studio-ink-2: #433D39;
-    --studio-muted: #5C554F;
-    --studio-accent: #8C3D28;
-    --studio-accent-ink: #FAF7F2;
-    --studio-accent-soft: rgba(140, 61, 40, 0.10);
-    --studio-ok: #136347;
-    --studio-ok-soft: rgba(19, 99, 71, 0.10);
-    --studio-border: rgba(22, 20, 18, 0.15);
-    --studio-border-strong: rgba(22, 20, 18, 0.50);
+    --studio-bg: #DDD5C5;
+    --studio-card: #E7E0D2;
+    --studio-recessed: #CEC4B0;
+    --studio-ink: #161311;
+    --studio-ink-2: #38312D;
+    --studio-muted: #4E4640;
+    --studio-accent: #8F341D;
+    --studio-accent-ink: #F5EFE6;
+    --studio-accent-soft: rgba(143, 52, 29, 0.13);
+    --studio-ok: #0F593E;
+    --studio-ok-soft: rgba(15, 89, 62, 0.12);
+    --studio-border: rgba(22, 19, 17, 0.17);
+    --studio-border-strong: rgba(22, 19, 17, 0.55);
   }
 
   html {

@@ -74,7 +74,7 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     float core = smoothstep(0.48, 0.2, d);
     vec3 col = mix(uPrimaryColor, uAccentColor, smoothstep(0.25, 0.95, vHighlight + vPhase * 0.22));
-    float alpha = core * (1.0 - vDepth * 0.65) * uAlphaScale;
+    float alpha = core * (1.0 - vDepth * 0.5) * uAlphaScale;
     gl_FragColor = vec4(col, alpha);
     #include <colorspace_fragment>
   }
@@ -87,7 +87,6 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const { theme } = useStudioTheme();
   const themeRef = useRef(theme);
-  const renderNowRef = useRef<(() => void) | null>(null);
   themeRef.current = theme;
 
   useEffect(() => {
@@ -173,9 +172,9 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       uVelocity: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uPointSize: { value: 6.8 },
-      uPrimaryColor: { value: new THREE.Color('#C98268') },
-      uAccentColor: { value: new THREE.Color('#EAD4B8') },
-      uAlphaScale: { value: 0.44 },
+      uPrimaryColor: { value: new THREE.Color('#D9947A') },
+      uAccentColor: { value: new THREE.Color('#F0DFC8') },
+      uAlphaScale: { value: 0.42 },
     };
 
     const pointsMat = new THREE.ShaderMaterial({
@@ -211,23 +210,6 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
     const clock = new THREE.Clock();
     let rafId = 0;
 
-    const applyThemeUniforms = () => {
-      const isDark = themeRef.current === 'dark';
-      if (isDark) {
-        uniforms.uPointSize.value = 6.8;
-        uniforms.uPrimaryColor.value.set('#C98268');
-        uniforms.uAccentColor.value.set('#EAD4B8');
-        uniforms.uAlphaScale.value = 0.44;
-        pointsMat.blending = THREE.AdditiveBlending;
-      } else {
-        uniforms.uPointSize.value = 4.4;
-        uniforms.uPrimaryColor.value.set('#262421');
-        uniforms.uAccentColor.value.set('#5E5A54');
-        uniforms.uAlphaScale.value = 0.24;
-        pointsMat.blending = THREE.NormalBlending;
-      }
-    };
-
     const renderFrame = () => {
       if (!renderer) return;
       const elapsed = reducedMotion ? 0 : clock.getElapsedTime();
@@ -239,7 +221,20 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       uniforms.uVelocity.value += (v - uniforms.uVelocity.value) * 0.1;
       uniforms.uMouse.value.lerp(targetMouse, 0.07);
 
-      applyThemeUniforms();
+      const isDark = themeRef.current === 'dark';
+      if (isDark) {
+        uniforms.uPointSize.value = 6.8;
+        uniforms.uPrimaryColor.value.set('#D9947A');
+        uniforms.uAccentColor.value.set('#F0DFC8');
+        uniforms.uAlphaScale.value = 0.42;
+        pointsMat.blending = THREE.AdditiveBlending;
+      } else {
+        uniforms.uPointSize.value = 6.8;
+        uniforms.uPrimaryColor.value.set('#C44222');
+        uniforms.uAccentColor.value.set('#CF7E28');
+        uniforms.uAlphaScale.value = 0.72;
+        pointsMat.blending = THREE.NormalBlending;
+      }
 
       const rotSpeed = reducedMotion ? 0 : 1;
       pointsMesh.rotation.y =
@@ -258,16 +253,9 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       }
     };
 
-    renderNowRef.current = () => {
-      if (!renderer) return;
-      applyThemeUniforms();
-      renderer.render(scene, camera);
-    };
-
     renderFrame();
 
     return () => {
-      renderNowRef.current = null;
       cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
@@ -279,10 +267,6 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       }
     };
   }, [scrollProgressRef, scrollVelocityRef]);
-
-  useEffect(() => {
-    renderNowRef.current?.();
-  }, [theme]);
 
   return (
     <div

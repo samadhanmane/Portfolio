@@ -39,40 +39,40 @@
 @tailwind utilities;
 
 @layer base {
-  /* Default: Spatial 3D Obsidian Void */
+  /* Default: Nocturne Obsidian & Burnished Rose-Bronze */
   :root,
   .dark,
   html[data-theme='dark'] {
-    --studio-bg: #07080B;
-    --studio-card: #0E1016;
-    --studio-recessed: #151822;
-    --studio-ink: #F4F1EB;
-    --studio-ink-2: #B8B5AC;
-    --studio-muted: #8C8980;
-    --studio-accent: #5D87FF;
-    --studio-accent-ink: #060914;
-    --studio-accent-soft: rgba(93, 135, 255, 0.14);
-    --studio-ok: #34D399;
-    --studio-ok-soft: rgba(52, 211, 153, 0.12);
-    --studio-border: rgba(244, 241, 235, 0.12);
-    --studio-border-strong: rgba(244, 241, 235, 0.34);
+    --studio-bg: #09090B;
+    --studio-card: #111013;
+    --studio-recessed: #19171B;
+    --studio-ink: #F3EFE9;
+    --studio-ink-2: #C4BDB5;
+    --studio-muted: #96908A;
+    --studio-accent: #E0A38D;
+    --studio-accent-ink: #0C0909;
+    --studio-accent-soft: rgba(224, 163, 141, 0.14);
+    --studio-ok: #5BC89E;
+    --studio-ok-soft: rgba(91, 200, 158, 0.13);
+    --studio-border: rgba(243, 239, 233, 0.13);
+    --studio-border-strong: rgba(243, 239, 233, 0.42);
   }
 
-  /* Daylight Mode: Crisp Architectural Alabaster + Cobalt */
+  /* Daylight Mode: Warm Travertine Paper + Deep Architectural Sienna */
   html[data-theme='light'] {
-    --studio-bg: #F5F4F0;
-    --studio-card: #FFFFFF;
-    --studio-recessed: #EAE7DF;
-    --studio-ink: #111317;
-    --studio-ink-2: #444750;
-    --studio-muted: #5A5E68;
-    --studio-accent: #1447E6;
-    --studio-accent-ink: #FFFFFF;
-    --studio-accent-soft: rgba(20, 71, 230, 0.09);
-    --studio-ok: #0E6B47;
-    --studio-ok-soft: rgba(14, 107, 71, 0.1);
-    --studio-border: rgba(17, 19, 23, 0.13);
-    --studio-border-strong: rgba(17, 19, 23, 0.34);
+    --studio-bg: #EFECE4;
+    --studio-card: #F8F6F0;
+    --studio-recessed: #E3DFD3;
+    --studio-ink: #161412;
+    --studio-ink-2: #433D39;
+    --studio-muted: #5C554F;
+    --studio-accent: #8C3D28;
+    --studio-accent-ink: #FAF7F2;
+    --studio-accent-soft: rgba(140, 61, 40, 0.10);
+    --studio-ok: #136347;
+    --studio-ok-soft: rgba(19, 99, 71, 0.10);
+    --studio-border: rgba(22, 20, 18, 0.15);
+    --studio-border-strong: rgba(22, 20, 18, 0.50);
   }
 
   html {

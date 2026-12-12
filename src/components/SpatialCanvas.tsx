@@ -170,10 +170,10 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
       uScroll: { value: 0 },
       uVelocity: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
-      uPointSize: { value: 7.2 },
-      uPrimaryColor: { value: new THREE.Color('#5D87FF') },
-      uAccentColor: { value: new THREE.Color('#E8B55D') },
-      uAlphaScale: { value: 0.62 },
+      uPointSize: { value: 7.0 },
+      uPrimaryColor: { value: new THREE.Color('#D9947A') },
+      uAccentColor: { value: new THREE.Color('#F0DFC8') },
+      uAlphaScale: { value: 0.56 },
     };
 
     const pointsMat = new THREE.ShaderMaterial({
@@ -222,15 +222,15 @@ export const SpatialCanvas: React.FC<SpatialCanvasProps> = ({
 
       const isDark = themeRef.current === 'dark';
       if (isDark) {
-        uniforms.uPointSize.value = 7.2;
-        uniforms.uPrimaryColor.value.set('#5D87FF');
-        uniforms.uAccentColor.value.set('#E8B55D');
-        uniforms.uAlphaScale.value = 0.62;
+        uniforms.uPointSize.value = 7.0;
+        uniforms.uPrimaryColor.value.set('#D9947A');
+        uniforms.uAccentColor.value.set('#F0DFC8');
+        uniforms.uAlphaScale.value = 0.56;
         pointsMat.blending = THREE.AdditiveBlending;
       } else {
-        uniforms.uPointSize.value = 5.4;
-        uniforms.uPrimaryColor.value.set('#4C70E8');
-        uniforms.uAccentColor.value.set('#9E7F4F');
+        uniforms.uPointSize.value = 5.2;
+        uniforms.uPrimaryColor.value.set('#8C3D28');
+        uniforms.uAccentColor.value.set('#5C493C');
         uniforms.uAlphaScale.value = 0.24;
         pointsMat.blending = THREE.NormalBlending;
       }
